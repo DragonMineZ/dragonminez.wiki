@@ -15,24 +15,29 @@ Key ideas:
 - **Blocking & parrying** — you can block (up to ~65% damage reduction) and **parry** within a tight window (~150 ms); a broken block leaves you stunned.
 - **Dashing** — dash and double-dash (with cooldowns) for mobility in a fight.
 
-DMZ ships **~27 base movesets** — sword, katana, claymore, staff, spear, dagger, rapier, scythe, hammer, glaive, halberd, lance, mace, trident, twin-blade, fist, claw and more. Tuning lives in [[Combat|Combat]] (`combat.json`); creating/assigning movesets is covered in [[Weapon Attributes|Weapon-Attributes]].
+DMZ ships **27 base movesets** — sword, katana, claymore, staff, battlestaff, spear, dagger, rapier, scythe, hammer, glaive, halberd, lance, mace, trident, twin blade, fist, claw, and more. Tuning lives in [[Combat|Combat]] (`combat.json`); creating/assigning movesets is covered in [[Weapon Attributes|Weapon-Attributes]].
 
 ## Signature weapons
 
-Each of these plays differently because it inherits a different base moveset (and its own crit stats):
+Each of these plays differently because it uses a different moveset (and its own crit stats):
 
-| Weapon | Moveset | Feel | Crit chance / dmg |
-| :-- | :-- | :-- | :-- |
-| **Yajirobe's Katana** | Katana (reach 2.75, fast 4-hit combo) | Quick, aggressive slashes | 25% / 10% |
-| **Dimensional Sword** | Katana (reach 2.75) | Fast combo with high crit chance | 25% / 10% |
-| **Brave Sword** | Sword (reach 2.5, balanced) | All-rounder | 10% / 15% |
-| **Z Sword** | Claymore (heavy, wide slow swings) | Big, hard-hitting blows | 15% / 25% |
-| **Power Pole** (Nyoibo) | Staff (reach 3 — the longest) | Long-range poking, keeps enemies at bay | 15% / 10% |
+| Weapon | Moveset | Feel | Crit chance / dmg | How to get it |
+| :-- | :-- | :-- | :-- | :-- |
+| **Yajirobe's Katana** | Katana (reach 2.75, fast 4-hit combo) | Quick, aggressive slashes | 25% / 10% | Crafted (see [[Items|Items]]). |
+| **Brave Sword** | Sword (reach 2.5, balanced) | All-rounder; required for the **Shining Sword Attack** technique | 10% / 15% | **Porunga** wish. |
+| **Z Sword** | Claymore (heavy, wide slow swings) | Big, hard-hitting blows. Unbreakable. | 15% / 25% | Completing **Old Kai's challenge** on the Sacred World of the Kai (once per character). |
+| **Power Pole** (Nyoibo) | Its own staff combo (reach 3 — the longest): two wide sweeps and a 360° spin | Long-range sweeps that keep enemies at bay; the pole visibly extends with each swing. Unbreakable. | 15% / 10% | **Shenron** wish. |
+| **Dimension Sword** | Sword | Balanced sword strikes | — | Reward of the **Super Janemba** movie-saga quest; 50% drop from the **Janemba** world boss. |
+| **Tamagami Sword** | Sword | Balanced sword strikes | — | 30% drop from **Tamagami Number 1**. |
+| **Tamagami Trident** | Spear | Long thrusts | — | 30% drop from **Tamagami Number 2**. |
+| **Tamagami Hammer** | Mace | Slow, heavy blows | — | 30% drop from **Tamagami Number 3**. |
 
-So the same fight plays out very differently depending on the blade: the **Katana** weapons chain quick combos, the **Z Sword** trades speed for heavy crits, and the **Power Pole** wins the spacing game with reach.
+The Tamagamis are the guardians of the Demon Realm (see [[World Bosses|World-Bosses]] and [[Demon Realm|Dimension-Demon-Realm]]). World boss drop chances are the defaults from `general-server.json` (`worldBoss.rewards`).
 
-> The **Brave Sword** and **Z Sword** are dragon wishes, and the Power Pole/Nyoibo is a Shenron wish — see [[Dragons & Wishes|Dragons-and-Wishes]].
+So the same fight plays out very differently depending on the blade: the **Katana** chains quick combos, the **Z Sword** trades speed for heavy crits, and the **Power Pole** wins the spacing game with reach and its spinning finisher.
+
+> The Brave Sword is a Porunga wish and the Power Pole a Shenron wish — see [[Dragons & Wishes|Dragons-and-Wishes]].
 
 ---
 
-Related: [[Combat|Combat]] · [[Weapon Attributes|Weapon-Attributes]] · [[Items|Items]] · [[Stats & Attributes|Stats-and-Attributes]] · [[Dragons & Wishes|Dragons-and-Wishes]]
+Related: [[Combat|Combat]] · [[Weapon Attributes|Weapon-Attributes]] · [[Items|Items]] · [[Techniques|Techniques]] · [[Stats & Attributes|Stats-and-Attributes]] · [[Dragons & Wishes|Dragons-and-Wishes]]

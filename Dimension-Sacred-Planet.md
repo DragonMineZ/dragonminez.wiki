@@ -18,7 +18,7 @@ The Sacred Planet is a decorative, lore world rather than a mining destination. 
 
 ## Entities
 
-- **Vanilla animals** — pigs, sheep, cows, chickens, rabbits, horses/donkeys, plus fish, axolotls and guardians in the water.
+- **Vanilla animals** — pigs, sheep, mooshrooms, chickens, rabbits, horses/donkeys, plus fish, axolotls and guardians in the water.
 - **Hostiles** — **Mini Buu** and **Endermen**.
 
 ## Structures
@@ -27,7 +27,7 @@ The Sacred Planet is a decorative, lore world rather than a mining destination. 
 
 ## Getting there
 
-Travel by **Space Pod** — see [[Space Pod Destinations|Space-Pod-Destinations]].
+Travel by **Space Pod**. The Sacred Kai Planet destination unlocks once you complete **Buu Saga quest 23** (*Gotenks at Full Power*, quest id `buu_saga:23`) — see [[Space Pod Destinations|Space-Pod-Destinations]] and [[Sagas|Sagas]].
 
 ---
 

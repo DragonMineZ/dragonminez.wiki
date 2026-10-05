@@ -18,7 +18,7 @@
     <a href="https://www.curseforge.com/minecraft/mc-mods/geckolib" target="_blank" rel="nofollow noopener" style="text-decoration:none;">
       <strong>GeckoLib</strong>
     </a>
-    <strong>4.8.2+</strong>, 
+    <strong>4.8.3+</strong>, 
     <a href="https://www.curseforge.com/minecraft/mc-mods/terrablender" target="_blank" rel="nofollow noopener" style="text-decoration:none;">
       <strong>TerraBlender</strong>
     </a>, and 

@@ -2,6 +2,8 @@
 
 Welcome to the DragonMineZ wiki — the reference for **how the mod works**, **how to configure it**, and **how to create your own content and add-ons**.
 
+This wiki documents **DragonMineZ v2.2**. See the [[Changelog|CHANGELOG]] for everything that changed since v2.1.3.
+
 Use the sidebar to browse everything, or jump into a section below. Hitting a common issue? Check the [[FAQ|FAQ]].
 
 <img width="1002" height="294" alt="endofz" src="https://github.com/user-attachments/assets/ab73d73d-1e2e-4185-881c-66c1175bcd06" />
@@ -13,12 +15,13 @@ Use the sidebar to browse everything, or jump into a section below. Hitting a co
 Reference for the game-play itself. Good starting points:
 
 - [[Stats & Attributes|Stats-and-Attributes]] — the six stats, resources, Battle Power & alignment
-- [[Player Classes|Player-Classes]] · [[Races|Races]] — your character
+- [[Player Classes|Player-Classes]] · [[Races|Races]] · [[Racial Skills|Racial-Skills]] · [[Character Customization|Character-Customization]] — your character
 - [[Skills & Abilities|Abilities]] · [[Techniques|Techniques]] — what you can learn and cast
 - [[Transformations & Mastery|Transformations-and-Mastery]] · [[Training Points & Mastery|Training-Points-and-Mastery]] — powering up
-- [[Dimensions|Dimensions]] · [[Structures & Masters|Structures]] · [[Bestiary|Bestiary]] · [[Sagas|Sagas]] — the world
+- [[Dimensions|Dimensions]] · [[Structures|Structures]] · [[Masters|Masters]] · [[Bestiary|Bestiary]] · [[Sagas|Sagas]] — the world
+- [[World Bosses|World-Bosses]] · [[Raids|Raids]] · [[Tournaments|Tournaments]] — group challenges
 - [[Dragons & Wishes|Dragons-and-Wishes]] — summoning Shenron & Porunga
-- [[Menu|Menu]] · [[Controls|Controls]] — using the in-game UI
+- [[Menu|Menu]] · [[Controls|Controls]] · [[HUD & HUD Editor|HUD-and-HUD-Editor]] — using the in-game UI
 - [[Items|Items]] · [[Armors|Armors]] · [[Special Weapons|Special-Weapons]] · [[Enchantments|Enchantments]] · [[Effects|Effects]] · [[Commands|Commands]] — reference
 
 ## ⚙️ Tweaking DMZ — configuring your files
@@ -35,14 +38,14 @@ For server owners editing DMZ's JSON configs:
 For addon authors making custom content via JSON/assets:
 
 - [[Locating specific folders|Locating-specific-folders]] · [[How to JSON|How-to-JSON]] · [[Reloading and updating changes|Reloading-and-updating-changes]] — start here
-- [Custom Races](Custom-Races) · [[Custom Forms|Custom-Forms]] · [[Custom Quests, Sagas & Sidequests|Custom-Quests-Sagas-and-Sidequests]] · [[Custom Wishes|Custom-Wishes]]
-- [[NPC Placement & Alignment|NPC-Placement-and-Alignment]] · [[Space Pod Destinations|Space-Pod-Destinations]] · [[Weapon Attributes|Weapon-Attributes]] · [[Custom Models and Assets|Custom-Models-and-Assets]]
+- [[Custom Races|Custom-Races]] · [[Custom Forms|Custom-Forms]] · [[Custom Quests, Sagas & Sidequests|Custom-Quests-Sagas-and-Sidequests]] · [[Custom Wishes|Custom-Wishes]]
+- [[NPC Placement & Alignment|NPC-Placement-and-Alignment]] · [[NPC Dialogue|NPC-Dialogue]] · [[Space Pod Destinations|Space-Pod-Destinations]] · [[Weapon Attributes|Weapon-Attributes]] · [[Custom Models and Assets|Custom-Models-and-Assets]]
 
 ## 🧩 Creating a Forge Add-on
 
 For developers writing Java against DMZ:
 
-- [[Getting Started|Getting-Started]] · [[Implementation & Events|Implementation-&-Events]] · [[Creating a DMZ Addon|Creating-a-DMZ-Addon]]
+- [[Developer Scope and Prerequisites|Developer-Scope-and-Prerequisites]] · [[Getting Started|Getting-Started]] · [[Implementation & Events|Implementation-&-Events]] · [[Creating a DMZ Addon|Creating-a-DMZ-Addon]]
 
 ## 🤝 Project
 

@@ -1,15 +1,20 @@
 # Dragons & Wishes
 
-DMZ has **two wish-granting dragons**. You summon one by gathering that world's **seven Dragon Balls**, then choosing from its list of wishes. After the wish, the balls turn to stone and re-scatter across the world.
+DMZ has **two wish-granting dragons**. You summon one by gathering that world's **seven Dragon Balls**, then choosing from its list of wishes. After the wish, the balls scatter across the world again.
 
 > Dragons, ball sets and wishes are fully **data-driven** — you can add custom dragons, balls and wishes. To edit them see [[Custom Wishes|Custom-Wishes]]. All wishes below are the **defaults**.
 
 ## How summoning works
 
-1. **Collect all 7 Dragon Balls** of a set — they generate scattered across the matching world (spawn amount/range are set in [[General Server|general-server]] `worldGen`).
+1. **Collect all 7 Dragon Balls** of a set — they are scattered around the world spawn of the matching world (`dbSpawnRange`, default `1000` blocks; `dragonBallSets` copies of each ball, default `1` — see [[General Server|general-server]] `worldGen`).
 2. Use a **Dragon Radar** to locate them (see [[Items|Items]]).
-3. Summon the dragon with the full set and **pick a wish**.
-4. The balls scatter again afterwards (controlled by the `generateDragonBalls` toggle).
+3. **Place all seven balls** within 5 blocks of each other and **right-click one** to summon the dragon.
+4. **Pick your wishes** in the wish screen: left-click a wish to pick it, right-click to remove your last pick of that wish. Only the player who summoned the dragon can make the wish.
+5. The balls scatter again afterwards (controlled by the `generateDragonBalls` toggle).
+
+If nobody makes a wish, the dragon leaves after **10 minutes** and the balls scatter again.
+
+Server operators can check and repair the scattered balls with `/dmzdragonballs` (see [[Commands|Commands]]).
 
 ---
 
@@ -27,14 +32,15 @@ DMZ has **two wish-granting dragons**. You summon one by gathering that world's 
 - **16 Senzu Beans**
 - **5,000 Training Points**
 - The **Power Pole** (Nyoibo)
-- **16 Might Tree Fruit**
+- **16 Fruits of the Tree of Might**
 - **4 Namek Radar CPUs** (T2 Radar CPU)
 - A **Saiyan Space Ship**
-- **Reset Racial Skill** — clear your racial passive stacks (see [[Skills & Abilities|Abilities]])
+- **Reset Passive** — clear your racial passive stacks (see [[Skills & Abilities|Abilities]])
 - **Re-customize** your character's appearance
 - **Change Difficulty**
 - **Reset Story** progress
-- **Materials pack** (Kikono Shards and more)
+- **Bring us back to life!** — truly revives **up to 3 dead players** of your choice (see [[Dimension Otherworld|Dimension-Otherworld]])
+- **Armor Materials** (32 Kikono Shards and 64 Iron Ingots)
 - The **Strongest Armor** set (chestplate, leggings, boots)
 
 ## Porunga — the Namek Dragon
@@ -51,18 +57,23 @@ DMZ has **two wish-granting dragons**. You summon one by gathering that world's 
 - **32 Senzu Beans**
 - **15,000 Training Points**
 - The **Brave Sword**
-- **Reset Racial Skill**
+- **Reset Passive**
 - **Re-customize** your character's appearance
-- **Relocate Stats** — redistribute your attribute points
+- **Reallocate Stats** — redistribute your attribute points
 - **Change Difficulty**
 - **Reset Story** progress
-- **Materials pack** (Kikono Shards and more)
+- **Bring someone back to life!** — truly revives **1 dead player** of your choice; can be picked more than once in the same summon
+- **Armor Materials** (64 Kikono Shards and 128 Iron Ingots)
 - The **Invincible Armor** set (helmet, chestplate, leggings, boots)
 - The **Invincible Blue Armor** set
-- **Potara earrings — yellow pair** (both the left **and** right earring, so two players can perform a Potara Fusion — see [[Fusions|Fusions]])
-- **Potara earrings — green pair** (both the left **and** right earring)
+- **Potara Earrings (Yellow)** — a **Pair of Pothalas**; right-click it to split it into the left **and** right earring, so two players can perform a Potara Fusion (see [[Fusions|Fusions]])
+- **Potara Earrings (Green)** — a **Pair of Green Pothalas**, split the same way
 
-Because Porunga grants **three wishes** at once and its balls are on Namek, it's the bigger prize — but you'll need Namek-tier radars and a trip off-world.
+Because Porunga grants **three wishes** at once and its balls are on Namek, it's the bigger prize — but you'll need Namek-tier radars and a trip off-world. You can spend several of the three wishes on the same entry.
+
+### Revive wishes
+
+The revive wishes only work on players who are dead in the [[Otherworld|Dimension-Otherworld]]. When you open the wish screen it lists the dead players who are online; a revive wish can't be picked while nobody is dead. After confirming, you choose who to revive (up to 3 with Shenron, 1 per pick with Porunga). Revived players lose their halo and are fully alive again.
 
 ## Radars
 
@@ -76,4 +87,4 @@ See [[Items|Items]] for the radars and [[Dimension-Namek|Planet Namek]] for the 
 
 ---
 
-Related: [[Custom Wishes|Custom-Wishes]] · [[Fusions|Fusions]] · [[Items|Items]] · [[Dimension-Namek|Dimension-Namek]] · [[Skills & Abilities|Abilities]] · [[General Server|general-server]]
+Related: [[Custom Wishes|Custom-Wishes]] · [[Fusions|Fusions]] · [[Items|Items]] · [[Dimension-Namek|Dimension-Namek]] · [[Dimension Otherworld|Dimension-Otherworld]] · [[Skills & Abilities|Abilities]] · [[General Server|general-server]]

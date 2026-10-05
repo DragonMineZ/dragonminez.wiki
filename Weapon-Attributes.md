@@ -131,9 +131,18 @@ And an inheritance example (`brave_sword.json`, overriding only crit stats):
 }
 ```
 
+## Shipped attribute files
+
+DMZ ships these entries under `data/dragonminez/weapon_attributes/`, so you can use them as `parent` or as a `weaponCombo`/fallback target:
+
+- **Base movesets:** `anchor`, `axe`, `battlestaff`, `claw`, `claymore`, `cutlass`, `dagger`, `double_axe`, `fist`, `giant`, `glaive`, `halberd`, `hammer`, `katana`, `lance`, `mace`, `pickaxe`, `rapier`, `scythe`, `sickle`, `soul_knife`, `spear`, `staff`, `sword`, `trident`, `twin_blade`, `wand`.
+- **Signature weapons:** `brave_sword` (parent `sword`), `yajirobe_katana` (parent `katana`), `z_sword` (parent `claymore`) and `power_pole` (parent `staff`, with its own three-hit combo). See [[Special Weapons|Special-Weapons]].
+
+DMZ items without an entry of their own (for example the Dimension Sword and the Tamagami weapons) get their moveset from the `fallbackCompatibility` regexes in [[Combat|Combat]], just like third-party weapons.
+
 ## For third-party weapon mods
 
-If your mod adds weapons and you don't ship a Weapon Attributes entry for them, DMZ falls back to regex-matching the item id against [[Combat|Combat]]'s `fallbackCompatibility` list (e.g. an item id containing `axe` gets treated like `dragonminez:axe`). This gives a reasonable default, but a real datapack entry — matching your weapon's actual moveset/animations — is always more accurate and always takes priority over the fallback guess.
+If your mod adds weapons and you don't ship a Weapon Attributes entry for them, DMZ falls back to regex-matching the item id of every item with an attack-damage modifier against [[Combat|Combat]]'s `fallbackCompatibility` list (e.g. an item id containing `axe` gets treated like `dragonminez:axe`). This gives a reasonable default, but a real datapack entry — matching your weapon's actual moveset/animations — is always more accurate and always takes priority over the fallback guess.
 
 ## Reload and validate
 

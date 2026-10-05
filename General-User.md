@@ -1,159 +1,109 @@
 # general-user.json
 
-`general-user.json` stores user-facing configuration for the DragonMineZ client HUD and related visual interface behavior. This file focuses on how information is displayed to the player, not on server balance or world systems.
+`general-user.json` stores the personal, client-side settings of DragonMineZ: HUD behavior, menu scale, flight camera, over-shoulder camera, aura style, tutorials and other visual options. It never affects server balance, and it is the only file in `config/dragonminez` that the server does **not** send to clients — every player keeps their own copy.
 
-## File structure
+Location: `config/dragonminez/general-user.json` in the client's game folder.
 
-Top-level keys:
+Almost every option here can be changed in-game from the **Configuration** screen of the character menu (Interface, Gameplay and Visuals categories), which saves this file for you. Editing the file by hand is only needed for the few keys that have no button.
 
-- `configVersion`
-- `hud`
+> The HUD layout (style, position and scale of every HUD element) is not stored here: it lives in `config/dragonminez/hud_layout.json` and is edited with the HUD editor. See [[HUD and HUD Editor|HUD-and-HUD-Editor]].
 
 ## Full example
 
 ```json
 {
-  "configVersion": 3,
-  "hud": {
-    "firstPersonAnimated": true,
-    "xenoverseHudPosX": 5,
-    "xenoverseHudPosY": 5,
-    "advancedDescription": true,
-    "advancedDescriptionPercentage": true,
-    "alternativeHud": false,
-    "hexagonStatsDisplay": false,
-    "menuScaleMultiplier": 1.0,
-    "healthBarPosX": 10,
-    "healthBarPosY": 20,
-    "energyBarPosX": 10,
-    "energyBarPosY": 10,
-    "staminaBarPosX": 10,
-    "staminaBarPosY": 10,
-    "storyHardDifficulty": false,
-    "cameraMovementDuringFlight": true
-  }
+  "configVersion": "2.2.0",
+  "firstPersonAnimated": true,
+  "impactFramesEnabled": false,
+  "alwaysVisibleHudValues": false,
+  "hideHudNumbers": false,
+  "partyMarkers": true,
+  "advancedDescription": true,
+  "advancedDescriptionPercentage": true,
+  "hexagonStatsDisplay": false,
+  "menuScaleMultiplier": 0.75,
+  "utilityMenuScaleMultiplier": 1.0,
+  "cameraMovementDuringFlight": true,
+  "flightTurnSensitivity": 0.75,
+  "tutorialsEnabled": true,
+  "tutorialsSeen": [],
+  "showAccumulativeDamage": true,
+  "rhythmAudioOffsetMs": 60,
+  "taiyokenInvertPalette": false,
+  "transformationOutlines": true,
+  "aura3DPersonal": false,
+  "aura3DEntities": false,
+  "aura3DStyle": "smooth",
+  "hairPhysicsQuality": "HIGH",
+  "overShoulderMode": 2,
+  "overShoulderLeft": false,
+  "overShoulderBack": 3.0,
+  "overShoulderUp": 0.35,
+  "overShoulderSide": 1.45,
+  "overShoulderSmoothing": 0.4
 }
 ```
 
+## configVersion
 
-## Top-level keys
-
-| Key | Type | Default | Description |
-| :-- | :-- | :-- | :-- |
-| `configVersion` | Integer | `3` | Internal version marker for the user config format. DO NOT CHANGE PLS. |
-| `hud` | Object | See below | Groups all HUD and interface-related settings. |
-
-## hud
-
-The `hud` section contains visual and interface options for the client.
-
-### HUD settings
-
-| Key | Type | Default | Description |
-| :-- | :-- | :-- | :-- |
-| `firstPersonAnimated` | Boolean | `true` | Enables animated first-person visual behavior where supported by the client HUD or player view systems. |
-| `xenoverseHudPosX` | Integer | `5` | Horizontal position value for the Xenoverse-style HUD layout. |
-| `xenoverseHudPosY` | Integer | `5` | Vertical position value for the Xenoverse-style HUD layout. |
-| `advancedDescription` | Boolean | `true` | Enables advanced descriptions in supported HUD or menu displays. |
-| `advancedDescriptionPercentage` | Boolean | `true` | Changes advanced description numeric formatting to percentage mode where supported. |
-| `alternativeHud` | Boolean | `false` | Switches the client to the alternative HUD layout. |
-| `hexagonStatsDisplay` | Boolean | `false` | Uses a hexagon-style stat display in supported UI screens. |
-| `menuScaleMultiplier` | Number | `1.0` | Scale multiplier applied to menus and related interface elements. |
-| `healthBarPosX` | Integer | `10` | Horizontal position value for the health bar. |
-| `healthBarPosY` | Integer | `20` | Vertical position value for the health bar. |
-| `energyBarPosX` | Integer | `10` | Horizontal position value for the energy bar. |
-| `energyBarPosY` | Integer | `10` | Vertical position value for the energy bar. |
-| `staminaBarPosX` | Integer | `10` | Horizontal position value for the stamina bar. |
-| `staminaBarPosY` | Integer | `10` | Vertical position value for the stamina bar. |
-| `storyHardDifficulty` | Boolean | `false` | User config toggle related to Story Hard Difficulty. |
-| `cameraMovementDuringFlight` | Boolean | `true` | Enables camera movement effects during flight. |
-
-## Health display formatting
-
-`advancedDescriptionPercentage` changes how at least one advanced HUD description is rendered.
-
-When `advancedDescriptionPercentage` is `true`, the text is formatted as a rounded percentage:
-
-```text
-75%
-```
-
-This comes from logic equivalent to:
-
-```java
-String.format("%.0f", health / maxHealth * 100) + "%"
-```
-
-When `advancedDescriptionPercentage` is `false`, the text is formatted as current value over maximum value:
-
-```text
-150 / 200
-```
-
-This comes from logic equivalent to:
-
-```java
-numberFormat.format(health) + " / " + numberFormat.format(maxHealth)
-```
-
-
-## Position fields
-
-The following keys are position values used to place HUD elements on screen:
-
-- `xenoverseHudPosX`
-- `xenoverseHudPosY`
-- `healthBarPosX`
-- `healthBarPosY`
-- `energyBarPosX`
-- `energyBarPosY`
-- `staminaBarPosX`
-- `staminaBarPosY`
-
-In general:
-
-- `PosX` controls horizontal placement.
-- `PosY` controls vertical placement.
-- Higher or lower values move the corresponding HUD element relative to its UI anchor logic.
-
-
-## Visual toggles
-
-Several HUD settings act as simple feature toggles.
-
-
-| Key | Default | Effect |
+| Key | Type | Change this? |
 | :-- | :-- | :-- |
-| `firstPersonAnimated` | `true` | Turns first-person animation behavior on or off. |
-| `advancedDescription` | `true` | Turns advanced descriptions on or off. |
-| `advancedDescriptionPercentage` | `true` | Switches advanced numeric display to percentage mode where used. |
-| `alternativeHud` | `false` | Turns the alternative HUD layout on or off. |
-| `hexagonStatsDisplay` | `false` | Turns the hexagon-style stat display on or off. |
-| `storyHardDifficulty` | `false` | Stores the Story Hard Difficulty user toggle. |
-| `cameraMovementDuringFlight` | `true` | Turns flight camera movement on or off. |
+| `configVersion` | String (e.g. `"2.2.0"`) | No. DMZ uses it to upgrade the file after a mod update, keeping the values you changed. See [[How to JSON\|How-to-JSON]]. |
 
-## Numeric fields
+## Interface
 
-The numeric entries in this file fall into two groups.
+| Key | Type | Default | In-game option | Description |
+| :-- | :-- | :-- | :-- | :-- |
+| `alwaysVisibleHudValues` | Boolean | `false` | Always Visible HUD Values | `false`: the numbers on the HUD bars fade out shortly after the value stops changing. `true`: they stay visible. |
+| `hideHudNumbers` | Boolean | `false` | Hide HUD Numbers | Hides the numbers on the HUD bars and party HUD completely. |
+| `partyMarkers` | Boolean | `true` | Party Markers | Shows on-screen markers over your party members (within the server's `partyMarkerRange`). |
+| `showAccumulativeDamage` | Boolean | `true` | Ki Sense - Accumulative Damage | Shows the accumulated damage dealt to a target in the Ki Sense display. |
+| `advancedDescription` | Boolean | `true` | Advanced Description | Shows the value of each HUD bar (health, ki, stamina) next to it. |
+| `advancedDescriptionPercentage` | Boolean | `true` | Adv. Desc. (Percentage) | `true`: those values are shown as a percentage (`75%`). `false`: as current / maximum (`150 / 200`). |
+| `hexagonStatsDisplay` | Boolean | `false` | Hexagon Stats Display | Shows the stats screen as a hexagon chart instead of the list view. |
+| `menuScaleMultiplier` | Number | `0.75` | Menu Panel Scale | Scale of the DMZ menu panels. The in-game option ranges from `0.5` to `2.5`. |
+| `utilityMenuScaleMultiplier` | Number | `1.0` | Utility Menu Scale | Scale of the utility menu (default key `X`). The in-game option ranges from `0.5` to `2.5`. |
+| `tutorialsEnabled` | Boolean | `true` | Tutorials | Shows the interactive tutorials. |
+| `tutorialsSeen` | List of strings | `[]` | Show Tutorials Again (button) | Ids of the tutorials you have already completed. The button clears this list. |
 
-### Position values
+The **HUD Layout** button in the same category opens the HUD editor ([[HUD and HUD Editor|HUD-and-HUD-Editor]]).
 
-These values define UI placement:
+## Gameplay
 
-- `xenoverseHudPosX`
-- `xenoverseHudPosY`
-- `healthBarPosX`
-- `healthBarPosY`
-- `energyBarPosX`
-- `energyBarPosY`
-- `staminaBarPosX`
-- `staminaBarPosY`
+| Key | Type | Default | In-game option | Description |
+| :-- | :-- | :-- | :-- | :-- |
+| `cameraMovementDuringFlight` | Boolean | `true` | Camera Movement while Flying | Tilts (banks) the camera with the flight turns. |
+| `flightTurnSensitivity` | Number | `0.75` | Flight Turn Sensitivity | Mouse turn sensitivity while flying, clamped `0.2`-`2.0`. |
+| `overShoulderMode` | Integer | `2` | Over Shoulder Camera -> Mode | Over-shoulder third-person camera: `0` = Disabled, `1` = Lock-On Only, `2` = Always. |
+| `overShoulderLeft` | Boolean | `false` | Over Shoulder Camera -> Side | `true` puts the camera over the left shoulder, `false` over the right one. |
+| `overShoulderBack` | Number | `3.0` | Over Shoulder Camera | Camera distance behind the player. |
+| `overShoulderUp` | Number | `0.35` | Over Shoulder Camera | Camera height offset. |
+| `overShoulderSide` | Number | `1.45` | Over Shoulder Camera | Camera sideways offset. |
+| `overShoulderSmoothing` | Number | `0.4` | Over Shoulder Camera | How quickly the camera follows (higher = snappier). Values `≤ 0` reset to `0.4`; capped at `1.0`. |
+| `rhythmAudioOffsetMs` | Integer | `60` | Rhythm minigame calibration | Audio delay compensation for the Rhythm training minigame, in milliseconds. Set by the calibration screen of that minigame. |
 
+When the server has [[Dynamic Growth|Dynamic-Growth]] enabled, the Gameplay category also shows one **Stat Growth** toggle per stat. Those toggles are stored in your player data on the server, not in this file.
 
-### Scale value
+## Visuals
 
-This value controls interface scaling:
+| Key | Type | Default | In-game option | Description |
+| :-- | :-- | :-- | :-- | :-- |
+| `aura3DPersonal` | Boolean | `false` | My Aura - 3D Style | Draws your aura with the 3D shader aura instead of the 2D sprite aura. Your choice is shared with the server, so other players also see your aura in the style you picked. |
+| `aura3DStyle` | String | `"smooth"` | My Aura - 3D Type | 3D aura type for your aura: `smooth` or `sparking`. Any other value falls back to `smooth`. |
+| `aura3DEntities` | Boolean | `false` | Enemy Auras - 3D Style | Draws the auras of NPCs and enemies with the 3D shader aura. (Other players use the style they picked themselves.) |
+| `transformationOutlines` | Boolean | `true` | Transformation Outlines | Shows the outline effect while transforming. |
+| `impactFramesEnabled` | Boolean | `false` | Enable Impact Frames | Enables the impact-frame screen flashes some hits and ki attacks trigger. |
+| `firstPersonAnimated` | Boolean | `true` | Use Animated First Person Model | Uses the animated DMZ model in first person. |
+| `taiyokenInvertPalette` | Boolean | `false` | Solar Flare - Invert Palette | Inverts the colors of the Solar Flare (Taiyoken) blinding flash. |
+| `hairPhysicsQuality` | String | `"HIGH"` | — (file only) | Hair physics quality: `HIGH`, `LOW` or `OFF`. `LOW` uses fewer simulation steps; far-away players always use reduced or no physics. Unknown values count as `HIGH`. |
 
-- `menuScaleMultiplier`
+## Removed and moved keys
 
-A value of `1.0` represents the normal menu scale defined by the current implementation.
+Files from older versions are upgraded automatically on the first launch:
+
+- `alternativeHud`, `hudStyle` and `hudLayout` are moved into `hud_layout.json` (the HUD style becomes the layout's style).
+- `xenoverseHudPosX`, `xenoverseHudPosY`, `xenoverseHudScale`, `healthBarPosX`, `healthBarPosY`, `energyBarPosX`, `energyBarPosY`, `staminaBarPosX`, `staminaBarPosY`, `techniqueHotbarRightSide` and `liveCrowdinTranslations` are removed. HUD positions are now set in the HUD editor.
+
+## Reloading
+
+This file is read by the client. Changes made from the Configuration screen apply immediately. If you edit the file by hand, restart the game to apply them (in singleplayer, `/dmzreload config` also re-reads it). A dedicated server never reads or sends your copy.

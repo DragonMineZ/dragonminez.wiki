@@ -12,6 +12,25 @@ data/<namespace>/spacepod/destinations.json
 
 Any namespace can contribute a `destinations.json` (or any filename under that folder) — they're all loaded together, sorted by resource location. DMZ's own bundled file is `data/dragonminez/spacepod/destinations.json`.
 
+## Shipped destinations
+
+DMZ's bundled `data/dragonminez/spacepod/destinations.json` uses `"replace": true` and contains:
+
+| `id` | Menu name | Dimension | Lands at | Unlock rule |
+| :-- | :-- | :-- | :-- | :-- |
+| `overworld` | Earth | `minecraft:overworld` | Same X/Y/Z as the player | `ALWAYS` |
+| `namek` | Namek | `dragonminez:namek` | Same X/Y/Z as the player | `ALWAYS` |
+| `otherworld` | Otherworld | `dragonminez:otherworld` | 54, 210, 1082 | `OTHERWORLD_ENABLED` **and** sidequest `bulma_otherworld_drive` (*Otherworld Drive*) |
+| `sacredkaiplanet` | Sacred Kai Planet | `dragonminez:sacredkaiplanet` | Same X/Y/Z as the player | Saga quest `buu_saga:23` |
+| `cereal` | Cereal Planet | `dragonminez:cereal_planet` | Same X/Y/Z as the player | `NEVER` (reserved for an addon dimension) |
+| `beerus` | Beerus Planet | `dmzsuper:beerus_planet` | Same X/Y/Z as the player | `NEVER` (reserved for an addon dimension) |
+| `time_chamber` | Time Chamber | `dragonminez:time_chamber` | 0.5, 130, 0.5 | Sidequest `bulma_time_chamber_link` (*Temporal Comm-Link*) |
+| `demon_realm` | Demon Realm | `dragonminez:demon_realm` | 160.5, 745, 0.5 (above the Third Demon World) | Saga quest `daima_saga:3` (*To the Demon Realm*) |
+
+All shipped entries use `"show_when_locked": true`, so locked worlds show up grayed out. See [[Dimensions|Dimensions]] for what each world offers.
+
+> **Load order matters.** Files are applied in resource-location order, and DMZ's bundled file uses `"replace": true`. A file in a namespace that sorts **before** `dragonminez` (for example `addon:`) is wiped by it; use a namespace that sorts after `dragonminez`, or put your own `data/dragonminez/spacepod/destinations.json` in a datapack to replace DMZ's list. Entries are not merged by `id`: adding an entry with an id that already exists doesn't change the existing one.
+
 ## Top-level shape
 
 ```json
@@ -98,13 +117,29 @@ Gated by an AND of a global toggle and a quest, with fixed coordinates:
 }
 ```
 
-Gated by a single quest, with the "keep X/Z, change Y only" coordinate form:
+Gated by a single saga quest, with fixed coordinates (the shipped Demon Realm entry):
 
 ```json
 {
-  "id": "time_chamber",
-  "name": "gui.dragonminez.spacepod.time_chamber",
-  "dimension": "dragonminez:time_chamber",
+  "id": "demon_realm",
+  "name": "gui.dragonminez.spacepod.demon_realm",
+  "dimension": "dragonminez:demon_realm",
+  "icon_index": 6,
+  "x": 160.5,
+  "y": 745.0,
+  "z": 0.5,
+  "unlock_rules": { "quest": "daima_saga:3" }
+}
+```
+
+Gated by a sidequest, with the "keep X/Z, change Y only" coordinate form (`my_pack:sky_island` is a made-up example):
+
+```json
+{
+  "id": "sky_island",
+  "name": "My Sky Island",
+  "translate": false,
+  "dimension": "my_pack:sky_island",
   "icon_index": 2,
   "y": 130.0,
   "unlock_rules": { "quest": "bulma_time_chamber_link" }

@@ -5,16 +5,42 @@ Every race in DMZ has **transformations**, organized into **form groups**. Each 
 ## How forms work
 
 - Every form belongs to a **group** (e.g. a race's Super forms, its Legendary forms, Saiyan's Super-Saiyan grades…).
-- To unlock the **next** form in a group you need **both**:
-  1. Its **Training Point (TP)** cost.
+- To unlock the **next** form in a group you need **all** of:
+  1. Its **Training Point (TP)** cost (each purchase raises the group's form skill by one level).
   2. **25% mastery** on the **previous** form in that group.
-- While transformed you pay an upkeep drain (shown below). **Mastery lowers this cost** and eventually makes transforming free — see [Mastery](#mastery).
+  3. Its **story requisite**, if it has one — the form stays locked until you complete a specific saga quest (see [Story requisites](#story-requisites)).
+- While transformed you pay an upkeep drain (shown below). **Mastery lowers this cost** — see [Mastery](#mastery).
+- Locked forms show what they are waiting for in the Skills menu (e.g. *"Locked until: Frieza Saga - Quest 10"*).
+- **Transitions are gradual:** while you charge a form, your colors and model size (hitbox included) blend toward the target form; reverting shrinks and fades you back over about a second.
 
 > To **earn** TP and mastery, see the dedicated page: **[[Training Points & Mastery|Training-Points-and-Mastery]]**.
 >
-> All values are **defaults** — TP costs live in `character.json` and per-form drain/mastery in each form's config. See [[Custom Forms|Custom-Forms]].
+> All values are **defaults** — TP costs live in `character.json` and per-form drain/mastery/requisites in each form's config. See [[Custom Forms|Custom-Forms]].
 
-The **Ki drain** column below is energy drained per tick while the form is active. "—" = no ki upkeep. A **negative** value means the form *restores* energy.
+The **Ki drain** column below is energy drained per tick while the form is active. "—" = no ki upkeep.
+
+---
+
+## Story requisites
+
+Most race transformations are tied to your progress in the **story mode** ([[Sagas|Sagas]]): you can't buy them until you have completed the listed quest.
+
+| Complete this quest | To unlock |
+| :-- | :-- |
+| Classic Saga – Quest 46 *Training at the Lookout* | Human **Buffed** · Saiyan **Super Saiyan** · Namekian **Giant** · Frost Demon **Second Form** · Majin **Kid Majin** · Bio-Android **Semi-Perfect** · Glind **Buffed** |
+| Saiyan Saga – Quest 4 *Gohan's Hidden Power* | Saiyan **SSJ Grade 2** |
+| Saiyan Saga – Quest 12 *Defeat Oozaru Vegeta* | Human **Full Power** · Saiyan **SSJ Grade 3** · Frost Demon **Third Form** · Glind **Out of Control** |
+| Frieza Saga – Quest 2 *Cui's Pursuit* | Saiyan **SSJ Mastered** |
+| Frieza Saga – Quest 5 *Zarbon's True Form* | Saiyan **SSJ 2** · Majin **Evil Majin** · Bio-Android **Perfect** |
+| Frieza Saga – Quest 10 *Captain Ginyu* | Human **Overdrive** · Android **Super Android** · Namekian **Full Power** · Frost Demon **Final Form** · Glind **Super** |
+| Frieza Saga – Quest 13 *Frieza's Rising Horror* | Saiyan **SSJ 3** · Frost Demon **Full Power** · Majin **Super Majin** · Bio-Android **Super Perfect** · Glind **Absorption** |
+| Android Saga – Quest 2 *King Cold* | Saiyan **Golden Oozaru** |
+| Android Saga – Quest 6 *Dr. Gero* | Human **Solaris** · Android **Fused Android** |
+| Android Saga – Quest 11 *Semi-Perfect Cell* | Saiyan **SSJ 4 [GT]** and **SSJ 4 [D]** · Namekian **Super Namekian** · Frost Demon **Fifth Form** · Majin **Ultra Majin** · Bio-Android **Ultra Perfect** · Glind **True Form** |
+
+Oozaru, the Legendary lines and the stack forms (Kaioken, Ultimate) have no story requisite.
+
+**Server owners:** each form has a `sagaRequisite` (`"<saga id>:<quest number>"`) and a `levelRequisite` (character level; none set by default) in its form file. Story requisites only apply while story mode is on, and both checks can be switched off with `sagaFormRequisiteEnabled` / `levelFormRequisiteEnabled` in the `gameplay` section of [[General Server|general-server]].
 
 ---
 
@@ -28,19 +54,35 @@ Super-form TP ladder: **21,000 · 42,000 · 65,000 · 104,000**
 | | Overdrive | 0.34 |
 | | Solaris | 0.22 |
 | **Android forms** | Android Base → Super Android → Fused Android | — *(Fused Android: ×2.5 stamina drain)* |
-| **Legendary forms** | Shiyoken · Shin Shiyoken · Chou Shiyoken | 0.22 · 0.28 · 0.34 *(locked)* |
+| **Legendary forms** | Shiyoken · Shin Shiyoken · Chou Shiyoken | 0.22 · 0.28 · 0.34 |
 
-> **Androids are a permanent sub-race of Humans**, which is why they get their own **Android forms** group. Once a human becomes an Android the change **can't be undone**: they can **only** use the Android forms and lose access to the Super and Legendary lines above. See [[Races|Races]].
+Android-form TP ladder: **42,000 · 104,000** (Super Android, Fused Android).
+
+> **Androids are a permanent sub-race of Humans**, which is why they get their own **Android forms** group. Dr. Gero's upgrade puts you straight into **Android Base**. The change **can't be undone**: Androids can **only** use the Android forms and lose access to the Super and Legendary lines above. See [[Races|Races]].
 
 ## Saiyan
 Super-form TP ladder: **13,000 · 21,000 · 31,000 · 42,000 · 52,000 · 65,000 · 78,000 · 104,000**
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Oozaru** | Oozaru · Golden Oozaru · Super Saiyan 4 | 0.05 · 0.24 · 0.24 |
-| **SS Grades** | Super Saiyan · Grade 2 · Grade 3 | 0.08 · 0.12 · 0.48 |
-| **Super Saiyan** | Super Saiyan (Mastered) · SSJ2 · SSJ3 · SSJ4 | 0.03 · 0.16 · 0.34 · 0.24 |
-| **Legendary forms** | Ikari · SSJ Hybrid · SSJ Full Power | 0.10 · 0.16 · 0.26 *(locked)* |
+| **Oozaru** | Oozaru · Golden Oozaru · SSJ 4 [GT] | 0.05 · 0.24 · 0.24 |
+| **SS Grades** | Super Saiyan · SSJ Grade 2 · SSJ Grade 3 | 0.08 · 0.12 · 0.48 |
+| **Super Saiyan** | SSJ Mastered · SSJ 2 · SSJ 3 · SSJ 4 [D] | 0.03 · 0.16 · 0.34 · 0.24 |
+| **Mutant** (legendary) | Ikari · SSJ Hybrid · SSJ Full Power | 0.10 · 0.16 · 0.26 |
+| **False Form** | False Super Saiyan | — *(see below)* |
+
+The Oozaru forms need your **tail**.
+
+### False Super Saiyan
+
+A hidden Saiyan form you **can't buy or select** — it's triggered by rage:
+
+- **Who:** Saiyans from **level 100 to 199** who are **not** a Mutant and have **not unlocked any Super form** yet.
+- **How:** while in base form at **25% health or less**, a red rage meter fills on its own (in about 10 seconds; landing and taking hits speeds it up). When it's full you transform automatically — no Ki cost.
+- **Power:** STR/SKP/PWR **×1.4**, DEF **×1.25**, no Ki upkeep. Kaioken can't be stacked on it, and you can't descend out of it.
+- **End:** once transformed, only the meter matters (healing up doesn't end it). It drains starting 2 s after the last hit, over about 12 s, and the form ends when it empties — or when you die.
+
+Tuning lives in the `falseSuperSaiyan` section of [[General Server|general-server]].
 
 ## Namekian
 Super-form TP ladder: **23,000 · 47,000 · 78,000 · 117,000**
@@ -48,26 +90,28 @@ Super-form TP ladder: **23,000 · 47,000 · 78,000 · 117,000**
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
 | **Super forms** | Giant · Full Power · Super Namekian | 0.09 · 0.18 · 0.27 |
-| **Legendary forms** | Evil Namek · Evil Giant Namek · Buffed Namek | 0.18 · 0.25 · 0.24 *(locked)* |
+| **Legendary forms** | Evil Namek · Evil Giant Namek · Buffed Namek | 0.18 · 0.25 · 0.24 |
 
 ## Frost Demon
 Evolution TP ladder: **18,000 · 31,000 · 52,000 · 83,000 · 117,000**
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Evolution forms** | Second · Third · Final | — · — · — |
+| **Evolution forms** | Second Form · Third Form · Final Form | — · — · — |
 | | Full Power | 0.22 |
 | | Fifth Form | 0.28 |
-| **Legendary forms** | Mecha · Metal · Metal Core | — · −0.05 · −0.10 *(Metal forms restore energy; locked)* |
+| **Artificial** (legendary) | Mecha · Metal · Metal-Core | — · −0.05 · −0.10 *(Metal forms restore energy)* |
+
+**Evolution floor:** once a Frost Demon reaches its **Final Form** (or higher), the Descend key and running out of energy only drop it back to **Final Form**, not to base. To go lower, use **Descend** from the radial menu. Frost Demons can also feed their forms from their **Power Reserve** racial skill (see [[Races|Races]]).
 
 ## Majin
 Pure-form TP ladder: **23,000 · 47,000 · 78,000 · 114,000**
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Pure forms** | Kid · Evil · Super | — · — · — |
-| | Ultra | 0.22 |
-| **Legendary forms** | Innocence Demon · Giant Innocence Demon · Super Demon | — · 0.25 · — *(locked)* |
+| **Pure forms** | Kid Majin · Evil Majin · Super Majin | — · — · — |
+| | Ultra Majin | 0.22 |
+| **Demon** (legendary) | Innocence Demon · Giant Innocence Demon · Super Demon | — · 0.25 · — |
 
 ## Bio-Android
 Bio-Evolution TP ladder: **26,000 · 57,000 · 88,000 · 125,000**
@@ -77,7 +121,20 @@ Bio-Evolution TP ladder: **26,000 · 57,000 · 88,000 · 125,000**
 | **Bio-Evolution** | Semi-Perfect · Perfect | — · — |
 | | Super Perfect | 0.16 |
 | | Ultra Perfect | 0.28 |
-| **Legendary forms** | Xeno · Xeno Full Power · Xeno Max | 0.06 · 0.16 · 0.22 *(locked)* |
+| **Bio-Corruption** (legendary) | Xeno · Xeno Full Power · Xeno Max | 0.06 · 0.16 · 0.22 |
+
+A Bio-Android's racial skill changes with its Bio-Evolution form — see [[Races|Races]].
+
+## Glind
+Super-form TP ladder: **18,000 · 31,000 · 52,000 · 83,000 · 117,000**
+
+| Group | Forms (in order) | Ki drain |
+| :-- | :-- | :-- |
+| **Super forms** | Buffed · Out of Control · Super · Absorption · True Form | 0.08 · 0.16 · 0.22 · 0.24 · 0.28 |
+| **Legendary forms** | Transcended · Dark King | 0.22 · 0.28 |
+| | Time Power: Dark King · Time Power: Realm of Light | 0.34 · 0.34 |
+
+Both **Time Power** forms unlock at the third Legendary level and each needs **25% mastery on Dark King**: you can use either one, or both. They share **50%** of the mastery they gain with each other.
 
 ---
 
@@ -92,28 +149,41 @@ The "Ki drain" numbers in the tables above are **base** values. What you actuall
 - **Stacking** — layering a stack form (Kaioken, etc.) multiplies the drain of **both** the base form and the stack (each form's `stackDrainMultiplier`, ×2.0 by default), which is why stacked transformations burn resources fast.
 - **Server baseline** — a global `baselineFormDrain` (combat config) and equipped-[[Weights|Weights]] load further scale everything.
 
-**Running out drops you back to base.** Each tick the game checks you can afford the drain; if you can't pay the Ki (or stamina/health), the form — and any stack form — is **forcibly deactivated** and you revert to base with a *"drained"* message. So a form you can't sustain will keep collapsing until you either raise its mastery, power down, or grow your Ki pool.
+**Running out drops you back to base.** Each tick the game checks you can afford the drain; if you can't pay the Ki (or stamina/health), the form — and any stack form — is **forcibly deactivated** and you revert to base (Frost Demons past their Final Form drop to Final Form) with a *"drained"* message. So a form you can't sustain will keep collapsing until you either raise its mastery, power down, or grow your Ki pool.
 
 > Practical takeaway: **mastery + a large Ki pool (ENE) are what let you stay transformed.** Grinding a form's mastery both raises its stat bonus *and* cuts its upkeep, and investing in Energy raises the pool the drain is measured against.
+
+### Descending
+
+The **Descend** key drops you **one form** down the group you're in (a stack form is removed first). Descending from the **radial menu** does the same but ignores the Frost Demon evolution floor. With no form active, Descend releases your power back to 0%.
 
 ---
 
 ## Stackable forms
 
-Stack forms layer **on top of** your normal transformation for an extra multiplier at a heavier upkeep. They're skills learned from a master, not race forms:
+Stack forms layer **on top of** your normal transformation for an extra multiplier at a heavier upkeep. They're skills, not race forms:
 
 | Stack form | Tiers | Drain |
 | :-- | :-- | :-- |
-| **Kaioken** (from King Kai) | x2 · x3 · x4 · x10 · x20 | **Health** drain: 0.03 · 0.06 · 0.095 · 0.11 · 0.15 |
-| **Ultimate** | 1 tier | none *(locked by default)* |
+| **Kaioken** (taught by King Kai) | x2 · x3 · x4 · x10 · x20 | **Health** drain: 0.03 · 0.06 · 0.095 · 0.11 · 0.15 |
+| **Ultimate** | 1 tier | none |
 
-TP per Kaioken tier: 1,000 · 1,500 · 2,500 · 4,000 · 7,500.
+TP per Kaioken tier: 1,000 · 1,500 · 2,500 · 4,000 · 7,500. Each Kaioken tier shares **25%** of the mastery it gains with the next tier.
+
+To stack, **both** your current form and the stack form need at least **25% mastery** (`stackOnMastery`); otherwise the stack form is dropped when you transform.
+
+**Ultimate** can't be bought with TP. It's unlocked by clearing **Old Kai's Ultimate Challenge** (see [[Training Points & Mastery|Training-Points-and-Mastery]]) with **alignment above 61** and **Potential Unlock level 10**. It isn't used on top of another form: it takes the multipliers of your **best unlocked form** (with its mastery) and adds **+1.0** to its STR/SKP/PWR multipliers, with no drain. Set `ultimateFormFixedValue` in [[General Server|general-server]] to make it a fixed multiplier instead.
 
 ---
 
 ## About Legendary Forms
 
-Every race has a 3-tier **Legendary form** line, but their default TP cost is `-1` (**not purchasable**). They're obtained through the **Mutant "legendary form holder" lottery** (see the `mutant` section in [[General Server|general-server]]) — unless a server owner sets real costs. See [[Races|Races]].
+Every race has a **Legendary form** line with 3 levels (Glind get two alternative forms on the third), but its default TP cost is `-1` (**not purchasable**):
+
+- **Earn them in the story:** the **Movies Saga** quests grant the Legendary forms skill one level at a time (see [[Sagas|Sagas]]).
+- **Borrow them as a Mutant:** every 30 minutes the server may pick a random player (20% chance, one Mutant at a time by default) to become a **Mutant** — a status lost on death by default. Mutants gain **×1.25 TP** and **×1.5 mastery**, and fill a green **rage meter** by dealing and taking significant hits (mixing melee, strike and ki attacks fills it faster). With a **full** meter, a Mutant can transform into legendary forms they don't own yet, at **66%** of their normal bonus. A full meter inside a legendary form turns into **active rage** for 10 seconds, during which legendary forms you **do** own get **+33%** bonus power. When the rage ends, borrowed forms revert down to your highest owned form (or base). The meter drains when you stay out of combat.
+
+Mutant and rage tuning lives in the `mutant` section of [[General Server|general-server]]; server owners can also give the legendary tiers real TP costs in `character.json`. See [[Races|Races]].
 
 ---
 
@@ -123,9 +193,9 @@ Every race has a 3-tier **Legendary form** line, but their default TP cost is `-
 
 | Mastery | Unlocks |
 | :-- | :-- |
-| **25%** | Lets you unlock the **next form** in the group. |
-| **40%** | **Instant transformation** (no charge-up). |
-| **50%** | **Free transformation** (no activation cost). |
+| **25%** | Lets you unlock the **next form** in the group, and lets you **stack** a stack form (Kaioken) on this form. |
+| **40%** | **Instant transformation** — skip the charge-up by paying 4× the form's drain in Ki. |
+| **50%** | **Transform straight into it** from base or from another group, without climbing the ladder (the first form of each group never needs this). |
 | **100%** | Full mastery: up to **×1.5 stats** and drain reduced to **×0.75**. |
 
 Some forms **share mastery** with related forms. Check/adjust it with **`/dmzmastery`** (see [[Commands|Commands]]).
@@ -134,4 +204,4 @@ Some forms **share mastery** with related forms. Check/adjust it with **`/dmzmas
 
 ---
 
-Related: [[Training Points & Mastery|Training-Points-and-Mastery]] · [[Races|Races]] · [[Skills & Abilities|Abilities]] · [[Custom Forms|Custom-Forms]] · [[Commands|Commands]]
+Related: [[Training Points & Mastery|Training-Points-and-Mastery]] · [[Races|Races]] · [[Fusions|Fusions]] · [[Skills & Abilities|Abilities]] · [[Custom Forms|Custom-Forms]] · [[Commands|Commands]]

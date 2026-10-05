@@ -4,11 +4,18 @@ Read this before you start editing anything in `config/dragonminez` or a world's
 
 ## Back up before you touch anything
 
-DMZ will back up its **own** config files automatically when it detects an outdated/invalid one (renamed to `old_<filename>`, see [[How to JSON|How-to-JSON]]), but that safety net does **not** cover:
+DMZ keeps a copy of the files it changes on its own:
 
-- Quest/saga/sidequest JSON in the world save — DMZ never overwrites these, which also means it never backs them up for you either.
-- Player data (`playerdata_json/<uuid>.json` when using `JSON` storage, or your database when using `DATABASE` storage).
-- Any custom race/form/entity file you authored yourself (these are treated as user-defined and loaded as-is, not versioned).
+- Config files it upgrades after a DMZ update are moved to `config/dragonminez/oldBackup/<same path>` before the new file is written (see [[How to JSON|How-to-JSON]]).
+- Default quest/saga/side-quest files it upgrades are copied to `<world>/dragonminez/oldBackup/<same path>` first (see [[Reloading and updating changes|Reloading-and-updating-changes]]).
+- Files it can't parse are never overwritten — DMZ runs on defaults for that session and leaves your file alone.
+
+That safety net does **not** cover:
+
+- Your own edits between two DMZ versions. `oldBackup/` only holds the version from right before an upgrade.
+- `/dmzrestoreupdate`, which **deletes** the world's `wishes`, `sagas` and `quests` folders (including your custom files) and regenerates the defaults.
+- Player data (`playerdata_json/<uuid>.json` when using `JSON` storage, your database when using `DATABASE` storage, and the vanilla player `.dat` files).
+- World saved data in `<world>/data/` (Dragon Ball positions, parties, raids, world bosses, ...).
 
 Take your own filesystem or database backup before bulk-editing any of these, especially on a server with real player data.
 
@@ -26,20 +33,23 @@ See [[Developer Scope and Prerequisites|Developer-Scope-and-Prerequisites]] for 
 
 If you're writing an addon or a mixin against DMZ: stats, unlocks, permissions, quests, and wishes are validated server-side by design. Don't build addon features that trust a client-reported value for anything progression-related — read state from the server-side `StatsCapability`/`StatsProvider` instead of a client cache.
 
-## Config edits can regenerate on you
+## Config files are upgraded on DMZ updates
 
-If you hand-edit a config file into something DMZ can't parse, or that has a stale `configVersion`, DMZ silently replaces it with regenerated defaults (best-effort merging your old values) the next time it loads. This is expected behavior, not a bug — see [[How to JSON|How-to-JSON]] for exactly when it triggers, and always check for an `old_<filename>` backup after a config regenerates unexpectedly.
+Every config file carries a `configVersion`. When you install a newer DMZ, outdated files are regenerated with the new defaults and your changed values are merged back in (values you never touched take the new defaults). This is expected behavior, not a bug — see [[How to JSON|How-to-JSON]] for exactly how the merge works, and compare with the copy in `oldBackup/` if a value looks wrong after an update.
 
-## Custom/community content survives updates, DMZ's own defaults don't (necessarily)
+A file with a syntax error is **not** regenerated: DMZ uses the defaults for that file until you fix it and `/dmzreload`. Every player sees a short report of broken files in chat on login (you can turn that off with `developer.reportJsonProblemsInChat` in [[General Server|General-Server]]).
 
-- Custom races, forms, and quests you author are preserved across DMZ updates.
-- DMZ's own default/bundled config and story content can be regenerated when its internal version changes. Don't rely on hand-edited copies of DMZ's default files surviving an update untouched — fork them into your own custom race/form/saga instead if you want changes to be update-proof.
+## Custom/community content survives updates
+
+- Custom races keep all their values across updates; custom form files keep their content; extra raid and tournament files and custom quests/sagas you author are loaded as-is.
+- DMZ's own default config and story files are upgraded when DMZ changes them, but the values you edited are kept. If you want a change to be completely independent from DMZ's defaults, fork it into your own custom race/form/saga instead of editing DMZ's files.
+- Set `autoUpdateQuests` to `false` in [[General Server|General-Server]] if you never want DMZ to touch the default quest files of a world once they exist.
 
 ## Multiplayer/server-scale considerations
 
-- Config changes made via `/dmzreload config` resync every currently connected player — expect a brief hitch for larger servers.
-- Quest/saga edits only take effect for a world after `/dmzreload story` (or a restart); players already in a quest chain won't retroactively see structural changes to quests they've already progressed through.
-- Don't switch storage backends (`NBT`/`JSON`/`DATABASE`) with players online — do it with the server empty and take a backup first.
+- The server sends its config files to every player on join. After editing a config file, always run `/dmzreload config`: until you do, the server keeps the old values while newly joining players receive the edited file. The reload resends every file to every connected player — expect a brief hitch on larger servers.
+- Quest/saga/dialogue edits only take effect for a world after `/dmzreload story` (or a restart).
+- Don't switch storage backends (`NBT`/`JSON`/`DATABASE`) with players online — do it with the server empty and take a backup first. The vanilla `.dat` player save is always written as well, so it remains a fallback if the database is unreachable.
 
 ## Getting help
 

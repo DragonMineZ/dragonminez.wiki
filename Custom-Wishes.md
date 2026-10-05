@@ -4,18 +4,25 @@ You can retune what a dragon grants when summoned entirely with JSON, no Java re
 
 | Goal | Where | Format |
 | :-- | :-- | :-- |
-| Override the wish list for an **existing** dragon (Shenron, Porunga) on your server/world. | `<world save>/dragonminez/wishes/<dragon_id>.json` | Plain JSON **array** of wish objects. |
-| Ship a **new dragon** (or add wishes as part of a distributable datapack/addon pack). | Datapack `dragonminez/dragonballs/...` or an external pack under `<game dir>/dragonballs/` | JSON **object** with `dragon` + `wishes` fields. |
+| Override the wish list of a dragon (Shenron, Porunga or an addon dragon) on one world. | `<world save>/dragonminez/wishes/<dragon_id>.json` | Plain JSON **array** of wish objects. |
+| Ship a **new dragon**, or wishes as part of a distributable pack. | An addon pack (folder or `.zip`) under `<game dir>/dragonballs/` | JSON **object** with `dragon` + `wishes` fields. |
 
-Both formats use the same wish objects underneath — only the outer wrapper differs.
+Both formats use the same wish objects underneath — only the outer wrapper differs. Standard datapacks are **not** read for dragons or wishes; use an addon pack instead.
 
-## Every wish shares three base fields
+## How the wish lists are merged
+
+1. Wish lists from addon packs are loaded first (one list per dragon).
+2. Every known dragon without a list gets an empty one.
+3. Each file in `<world save>/dragonminez/wishes/` then **replaces** the whole list of the dragon named by its filename.
+
+## Every wish shares these base fields
 
 ```json
 {
-  "type": "item",
-  "name": "wish.shenron.senzu.name",
-  "description": "wish.shenron.senzu.desc"
+  "type": "tps",
+  "name": "wish.shenron.tps.name",
+  "description": "wish.shenron.tps.desc",
+  "amount": 5000
 }
 ```
 
@@ -24,38 +31,56 @@ Both formats use the same wish objects underneath — only the outer wrapper dif
 | `type` | One of the wish types below. |
 | `name` | Translation key for the wish's display name. |
 | `description` | Translation key for the wish's description. |
+| `repeatable` | Optional. Dragons that grant several wishes (Porunga) let a player pick the same wish more than once per summon. Set `false` to allow it only once. Absent = repeatable. |
 
-Source: `Wish.java` (base class), `WishTypeAdapter.java` (type -> class mapping).
+Source: `Wish.java` (base class), `WishTypeAdapterFactory.java` (type -> class mapping).
 
 ## Wish types
 
 | `type` | Extra fields | Example |
 | :-- | :-- | :-- |
-| `item` | `itemId`, `count` | `{ "type": "item", "name": "wish.shenron.senzu.name", "description": "wish.shenron.senzu.desc", "itemId": "dragonminez:senzu_bean", "count": 16 }` |
+| `item_list_wish` | `items`: list of item objects | `{ "type": "item_list_wish", "name": "wish.shenron.senzu.name", "description": "wish.shenron.senzu.desc", "items": [{ "itemType": "generic_item", "itemId": "dragonminez:senzu_bean", "count": 16 }] }` |
+| `item` | `itemId`, `count` | `{ "type": "item", "name": "...", "description": "...", "itemId": "dragonminez:senzu_bean", "count": 16 }` |
 | `multi_wish` | `items`: list of `{ "a": "<item_id>", "b": <count> }` | `{ "type": "multi_wish", "name": "...", "description": "...", "items": [{ "a": "dragonminez:kikono_shard", "b": 32 }, { "a": "minecraft:iron_ingot", "b": 64 }] }` |
 | `tps` | `amount` | `{ "type": "tps", "name": "...", "description": "...", "amount": 5000 }` |
-| `skill` | `skill`, `level` | `{ "type": "skill", "name": "...", "description": "...", "skill": "saiyan_zenkai", "level": 2 }` |
-| `command` | `commands`: string array, `%player%` is replaced with the player's name | `{ "type": "command", "name": "wish.shenron.revive.name", "description": "wish.shenron.revive.desc", "commands": ["dmzrevive %player%"] }` |
+| `skill` | `skill`, `level` | Raises a skill to at least `level`, e.g. `{ "type": "skill", "name": "...", "description": "...", "skill": "kaioken", "level": 2 }`. Ignored if the player is already at that level. |
+| `command` | `commands`: string array, `%player%` is replaced with the player's name | `{ "type": "command", "name": "...", "description": "...", "commands": ["effect give %player% minecraft:regeneration 60 1"] }` |
+| `revive` | `maxTargets` (default `1`) | Truly revives up to `maxTargets` dead players, chosen in the wish screen. See [[Dimension Otherworld\|Dimension-Otherworld]]. |
 | `passivereset` | *(none)* | Resets racial passive skill bonuses (Zenkai/Assimilation/Absorption). |
 | `recustomize` | *(none)* | Opens the character customization screen. |
 | `relocatestats` | *(none)* | Lets the player redistribute their spent stat points. |
 | `changedifficulty` | *(none)* | Lets the player pick their story difficulty again. |
 | `resetstory` | *(none)* | Resets all story quest progress. |
 
-Source: classes under `src/main/java/com/dragonminez/common/wish/wishes/`, dispatch table in `WishTypeAdapter.java`.
+`item_list_wish` is what the default wishes use. Each entry of `items` is a typed item object, so a wish can also grant enchanted gear, potions or trimmed armor:
 
-## Overriding an existing dragon's wishes
+```json
+{
+  "type": "item_list_wish",
+  "name": "wish.shenron.strongest.name",
+  "description": "wish.shenron.strongest.desc",
+  "items": [
+    { "itemType": "enchanted_item", "itemId": "minecraft:diamond_sword", "count": 1, "enchantments": { "minecraft:sharpness": 5 } },
+    { "itemType": "potion", "itemId": "minecraft:potion", "count": 1, "potion": "minecraft:strong_healing" }
+  ]
+}
+```
+
+The item object fields (`generic_item`, `enchanted_item`, `enchanted_book`, `potion`, `splash_potion`, `lingering_potion`, `tipped_arrow`, `trimmed_armor`) are listed on [[Custom Quests, Sagas & Sidequests|Custom-Quests-Sagas-and-Sidequests#item-objects]].
+
+Source: classes under `src/main/java/com/dragonminez/common/wish/wishes/`, dispatch table in `WishTypeAdapterFactory.java`.
+
+## Overriding a dragon's wishes
 
 Drop a file named after the dragon's id in `<world save>/dragonminez/wishes/`, e.g. `shenron.json` or `porunga.json`. It's a **plain array**, no wrapper object:
 
 ```json
 [
   {
-    "type": "item",
+    "type": "item_list_wish",
     "name": "wish.shenron.senzu.name",
     "description": "wish.shenron.senzu.desc",
-    "itemId": "dragonminez:senzu_bean",
-    "count": 16
+    "items": [ { "itemType": "generic_item", "itemId": "dragonminez:senzu_bean", "count": 16 } ]
   },
   {
     "type": "tps",
@@ -64,25 +89,42 @@ Drop a file named after the dragon's id in `<world save>/dragonminez/wishes/`, e
     "amount": 5000
   },
   {
-    "type": "command",
+    "type": "revive",
     "name": "wish.shenron.revive.name",
     "description": "wish.shenron.revive.desc",
-    "commands": ["dmzrevive %player%"]
+    "maxTargets": 3
   }
 ]
 ```
 
-**Important:** this file **completely replaces** that dragon's merged wish list — it's not additive on top of the datapack-defined wishes. If you only want to add one wish and keep the rest, copy the dragon's full existing wish list first and then add yours to it.
+**Important:** this file **completely replaces** that dragon's wish list — it's not additive on top of the addon-pack wishes. If you only want to add one wish and keep the rest, copy the dragon's full existing wish list first and then add yours to it.
 
-If `shenron.json`/`porunga.json` don't exist yet, DMZ creates them with the default wish list the first time wishes load, so you always have a working example to start from. Any other filename you create here becomes a new dragon id as far as the wish system is concerned — see [Adding a brand-new dragon](#adding-a-brand-new-dragon) below for what else that needs.
+If `shenron.json`/`porunga.json` don't exist yet, DMZ creates them with the default wish list the first time wishes load, so you always have a working example to start from. Any other filename you create here sets the wish list of that dragon id; it only shows up if a dragon with that id exists (see [Adding a brand-new dragon](#adding-a-brand-new-dragon)).
+
+Every wish is checked when the file loads: an unknown `type` or an unknown key is reported in the JSON load report. A file that fails to parse (broken JSON, an invalid item object) is skipped as a whole and reported, so the dragon keeps its addon-pack wishes until you fix it.
 
 Source: `WishManager.loadWishes()` / `loadWishConfig()`.
 
 ## Adding a brand-new dragon
 
-A wish override file alone only works for a dragon id that already has a **dragon definition** (entity, ball set, summon rules). To add a wholly new dragon you also need a datapack-style definition, either bundled in a datapack under `data/dragonminez/dragonballs/<ball_set_id>/definitions/`, or as an external pack (see below).
+A wish override file alone only works for a dragon id that already has a **dragon definition** (entity, ball set, summon rules). A new dragon, ball set or radar comes from an addon pack under `<game dir>/dragonballs/`: a folder or a `.zip` with this layout:
 
-`dragon.json`:
+```text
+<pack_name>/
+  definitions/
+    dragon.json
+    ballset.json
+    radar.json
+    wishes.json
+  assets/
+    dragon.json
+    ballset.json
+    radar.json
+```
+
+Packs are loaded alphabetically and merge over the built-in definitions by id — a pack defining `dragon.json` with an existing dragon id overrides that dragon's definition. Dragons, ball sets and radars register their entity, blocks and items when the game starts, so **new ones need a game restart**. See [[Locating specific folders|Locating-specific-folders]] for the full folder map.
+
+`definitions/dragon.json`:
 
 ```json
 {
@@ -98,41 +140,35 @@ A wish override file alone only works for a dragon id that already has a **drago
 }
 ```
 
-`wishes.json` (note the wrapper — this is the datapack format, different from the config-folder array format above):
+| Field | Notes |
+| :-- | :-- |
+| `id` | Dragon id. |
+| `entity_registry_name` | Registry name of the dragon entity (`dragonminez:<name>`). Keep it equal to `id`: summoning looks the entity up by the dragon id. |
+| `entity_width`, `entity_height` | Entity size. |
+| `dimensions` | Dimensions the dragon can be summoned in. |
+| `ball_set` | Id of the ball set that summons it. |
+| `wish_screen_id` | Id of the wish list the dragon offers (the `dragon` value in `wishes.json` and the filename of a per-world override). |
+| `wish_count` | How many wishes are granted per summon. |
+| `asset_definition` | Optional id of an `assets/dragon.json` entry (`id`, `renderer_type`, `model`, `texture`, `animation`). |
+
+`definitions/ballset.json` keys: `id`, `dimensions`, `copies` (default `5`), `spawn_range`, `summon_radius` (how close the seven balls must be to the one you right-click), `blocks` (star number → block registry name), `asset_definition`, `display_name`.
+
+`definitions/radar.json` keys: `id`, `item_registry_name`, `dimensions`, `ball_set`, `tooltip_key`, `ranges`, `recipe_definition`, `chip_item`, `cpu_item`, `chip_model_item`, `cpu_model_item`, `asset_definition`, `display_name`. A radar with `chip_item` and `cpu_item` and no `recipe_definition` gets a crafting recipe from those two items.
+
+`definitions/wishes.json` (note the wrapper — this is the addon-pack format, different from the per-world array format above):
 
 ```json
 {
   "dragon": "my_dragon",
   "wishes": [
-    { "type": "item", "name": "wish.my_dragon.senzu.name", "description": "wish.my_dragon.senzu.desc", "itemId": "dragonminez:senzu_bean", "count": 16 }
+    { "type": "tps", "name": "wish.my_dragon.tps.name", "description": "wish.my_dragon.tps.desc", "amount": 5000 }
   ]
 }
 ```
 
-DMZ guarantees every dragon it knows about ends up with at least an empty wish list, even if you forget `wishes.json` (`DragonWishRegistry` fills in `List.of()` for any dragon missing one).
+Every key in these files is checked against the list above, and unknown keys are reported in the JSON load report.
 
-Source: `DragonDefinition.java`, `DragonDefinitionReloadListener.java`, `DragonWishRegistry.java`.
-
-## External dragon ball addon packs
-
-For a distributable pack (not bundled in your own datapack), DMZ also scans `<game dir>/dragonballs/` for folder or `.zip` packs with the same internal layout:
-
-```text
-<pack_name>/
-  definitions/
-    dragon.json
-    ballset.json
-    radar.json
-    wishes.json
-  assets/
-    dragon.json
-    ballset.json
-    radar.json
-```
-
-Packs are loaded alphabetically and merge over the bootstrap/default definitions by id — a pack defining `dragon.json` with an existing dragon id overrides that dragon's definition. See [[Locating specific folders|Locating-specific-folders]] for the full folder map.
-
-Source: `DragonBallPackManager.java`.
+Source: `DragonBallPackManager.java`, `DragonDefinition.java`, `DragonBallSetDefinition.java`, `DragonRadarDefinition.java`, `DragonWishRegistry.java`.
 
 ## Translation keys
 
@@ -140,7 +176,7 @@ Convention: `wish.<dragon_id>.<wish_key>.name` / `wish.<dragon_id>.<wish_key>.de
 
 ## Reload and validate
 
-1. Save your wish override file(s) under `<world save>/dragonminez/wishes/`, or your datapack/addon pack.
+1. Save your wish override file(s) under `<world save>/dragonminez/wishes/`, or your addon pack under `<game dir>/dragonballs/`.
 2. Validate the JSON syntax (see [[How to JSON|How-to-JSON]]).
-3. Config-folder overrides: run `/dmzreload wishes` (or `/dmzreload all`) — see [[Reloading and updating changes|Reloading-and-updating-changes]]. Datapack/addon-pack dragon definitions need a full restart (or vanilla `/reload` for the datapack-only parts) since they aren't part of the `/dmzreload` scopes.
+3. Per-world overrides: run `/dmzreload wishes` (or `/dmzreload all`) — see [[Reloading and updating changes|Reloading-and-updating-changes]]. Wish lists inside addon packs are re-read by vanilla `/reload`; run `/dmzreload wishes` afterwards so the per-world overrides are applied on top again. New dragons, ball sets and radars need a full restart.
 4. Summon the dragon in-game and confirm the wish list matches what you expect.

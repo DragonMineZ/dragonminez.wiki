@@ -6,25 +6,38 @@ Source: `src/main/java/com/dragonminez/server/commands/DMZPermissions.java`.
 
 ## How a permission check resolves
 
-For every gated command, DMZ checks in this order — first match wins:
+For every command node gated by a DMZ permission, the check passes if **any** of these is true:
 
-1. **Hardcoded bypass** for three specific accounts (see below) — always passes, regardless of everything else.
-2. **`dragonminez:admin`** node — grants every DMZ permission at once.
-3. **The specific node** for that action.
-4. **Vanilla OP level 2+** — `player.hasPermissions(2)`.
+1. The player has **the specific node** for that action.
+2. The player has **`dragonminez:admin`** — grants every DMZ permission at once.
+3. The player is **vanilla OP level 2+** — `player.hasPermissions(2)`.
+4. The player is one of the **three DMZ team accounts** hardcoded in the mod (see the transparency note below).
+
+Commands run from the **server console or command blocks** (anything that isn't a player) always pass DMZ permission checks.
 
 ```java
-if (player is ezShokkoh, ImYuseix, or MrBrunoh) return true;
-return PermissionAPI.getPermission(player, ADMIN)
-    || PermissionAPI.getPermission(player, node)
-    || player.hasPermissions(2);
+if (PermissionAPI.getPermission(player, node) || PermissionAPI.getPermission(player, ADMIN) || player.hasPermissions(2)) return true;
+return isDmzTeamAccount(player);
 ```
 
-**Transparency note:** three specific usernames (`ezShokkoh`, `ImYuseix`, `MrBrunoh` — DMZ team/maintainer accounts) always pass every permission check on any server running this code, regardless of your permission grants or OP configuration. This is hardcoded in `DMZPermissions.hasPermission()`.
+**Transparency note:** three DMZ team accounts, identified by their Minecraft **UUID** (`19e318eb-9131-4466-af50-4958348249b8`, `5d651997-3ea5-49f3-8033-4ddce9cf8f4e`, `e4dfa0fb-5b43-4cde-89ab-92ac1a2d4f4a`), pass every DMZ permission check on any server running this code, regardless of your permission grants or OP configuration. This is hardcoded in `DMZPermissions`. When one of these accounts runs a command it could **not** have run with its normal permissions, the command's feedback is shown only to that account and is **not broadcast to other operators** or the server log the way vanilla command feedback normally is.
+
+### Commands gated by vanilla OP instead of nodes
+
+A few commands don't use DMZ nodes at all — they simply require **OP level 2** (and are not affected by `dragonminez:admin` or the team-account bypass):
+
+| Command | Note |
+| :-- | :-- |
+| `/dmzraid` | Every subcommand. |
+| `/dmzworldboss` | Every subcommand **except `results`**, which anyone can use. |
+| `/dmztournament` | Every subcommand. |
+| `/dmzquest questnpc` | The quest-NPC spawning subcommands (the rest of `/dmzquest` uses nodes). |
+
+`/dmzracial reply accept|reject` (answering a Namekian assimilation request) needs no permission at all.
 
 ## If you don't run a permissions mod
 
-Without LuckPerms/PermissionsEx registering these nodes, `PermissionAPI.getPermission()` calls fall through to vanilla behavior, which effectively means: only OP level 2+ (and the three bypass accounts) can use anything gated by a `false`-default node. Everyone else only gets the handful of nodes that default to `true` (see table below — mostly "view/list your own stuff").
+Without LuckPerms/PermissionsEx registering these nodes, `PermissionAPI.getPermission()` calls fall through to each node's default, which effectively means: only OP level 2+ can use anything gated by a `false`-default node. Everyone else only gets the handful of nodes that default to `true` (see table below — mostly "view/list your own stuff").
 
 ## Granting nodes with a permissions mod
 
@@ -54,12 +67,12 @@ Nodes default to `false` (OP/admin-only) unless marked **default: true** below.
 | :-- | :-- |
 | `dragonminez:dmzstats.set.self` | Set your own stats. |
 | `dragonminez:dmzstats.set.others` | Set another player's stats. |
-| `dragonminez:dmzstats.add.self` | Add to your own stats. |
-| `dragonminez:dmzstats.add.others` | Add to another player's stats. |
+| `dragonminez:dmzstats.add.self` | Add to / remove from your own stats (`add` and `remove`). |
+| `dragonminez:dmzstats.add.others` | Add to / remove from another player's stats. |
 | `dragonminez:dmzstats.info.self` | **default: true** — view your own stats. |
 | `dragonminez:dmzstats.info.others` | View another player's stats. |
-| `dragonminez:dmzstats.reset.self` | Reset your own stats. |
-| `dragonminez:dmzstats.reset.others` | Reset another player's stats. |
+| `dragonminez:dmzstats.reset.self` | Reset or relocate your own stats. |
+| `dragonminez:dmzstats.reset.others` | Reset or relocate another player's stats. |
 
 ### Skills (`SkillsCommand`)
 
@@ -93,7 +106,7 @@ Nodes default to `false` (OP/admin-only) unless marked **default: true** below.
 | Node | Grants |
 | :-- | :-- |
 | `dragonminez:dmzbonus.add.self` / `.others` | Add bonus stats. |
-| `dragonminez:dmzbonus.clear.self` / `.others` | Clear bonus stats. |
+| `dragonminez:dmzbonus.clear.self` / `.others` | Remove or clear bonus stats (`remove` and `clear`). |
 
 ### Effects (`EffectsCommand`)
 
@@ -137,6 +150,8 @@ Nodes default to `false` (OP/admin-only) unless marked **default: true** below.
 | Node | Grants | Command |
 | :-- | :-- | :-- |
 | `dragonminez:dmzlocate` | Locate special structures. | `LocateCommand` |
+| `dragonminez:dmzdragonballs.status` | View where every Dragon Ball set is tracked (`/dmzdragonballs status`). | `DragonBallsCommand` |
+| `dragonminez:dmzdragonballs.regenerate` | Refill a Dragon Ball set up to its configured copies (`/dmzdragonballs regenerate`). | `DragonBallsCommand` |
 | `dragonminez:dmzrevive.self` / `.others` | Revive a player. | `ReviveCommand` |
 | `dragonminez:dmzparty.use` | **default: true** — use party commands. | `PartyCommand` |
 | `dragonminez:dmzmastery.set` / `.add` | Set/add transformation mastery. | `MasteryCommand` |
@@ -155,9 +170,14 @@ Nodes default to `false` (OP/admin-only) unless marked **default: true** below.
 | `dragonminez:dmzalignment.info.others` | View another player's alignment. | `AlignmentCommand` |
 | `dragonminez:dmztail.self` | **default: true** — grow/cut your own tail. | `TailCommand` |
 | `dragonminez:dmztail.others` | Grow/cut another player's tail. | `TailCommand` |
+| `dragonminez:dmzminigame.self` | Open or learn training minigames for yourself via `/dmzminigame`. | `MinigameCommand` |
+| `dragonminez:dmzminigame.others` | Open or teach training minigames to other players. | `MinigameCommand` |
 | `dragonminez:dmzhalo.self` / `.others` | Toggle a halo. | `HaloCommand` |
 | `dragonminez:dmzhair.self` | **default: true** — resync/reset your own hair. | `HairCommand` |
 | `dragonminez:dmzhair.others` | Resync/reset another player's hair. | `HairCommand` |
+| `dragonminez:dmzclass.set.self` | Change your own class. | `ClassCommand` |
+| `dragonminez:dmzclass.set.others` | Change another player's class. | `ClassCommand` |
+| `dragonminez:admin` | Also required (or OP level 2) for `/dmzconfig`, `/dmzrestoreupdate` and `/dmzdebug`. | `ConfigCommand`, `RestoreCommand`, `DebugCommand` |
 
 ## Reload
 

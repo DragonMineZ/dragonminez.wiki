@@ -1,76 +1,68 @@
 # Skills & Abilities
 
-This page lists the **skills** you can learn in DMZ and what they do, plus the **racial passives** (race abilities), how to use them, their limits, and how to reset them.
+This page lists the **skills** you can learn in DMZ and what they do. Every race also has its own **racial skill** — those have their own page: **[[Racial Skills|Racial-Skills]]**.
 
-> ⭐ **Learn Ki Control first.** **Ki Control** is the single most important skill — it's the foundation for **channeling ki**, so most other abilities (charging, flight, and all [[Techniques|Techniques]]) won't work until you have it. Get it early.
+> ⭐ **Learn Ki Control first.** **Ki Control** is the single most important skill — it's the foundation for **channeling ki**, so ki attacks, strike attacks and other ki-based actions won't work until you have it. Every master teaches it.
 
-> **Skills** are learned from **[[Masters|Structures]]** and leveled up with training points. Each master only teaches a specific set (see [[Skills|Skills]] for the full `skillOfferings` and costs). "Level" below refers to how many times a skill can be upgraded.
+> **Skills** are learned from **[[Masters|Masters]]** and leveled up with training points (TP). Each master only teaches a specific set (see [[Skills|Skills]] for the full `skillOfferings` and costs). "Levels" below is how many times a skill can be upgraded with the default costs. Ki Infusion, Ki Protection and Ki Manipulation only work while switched on in the Skills menu.
 
 ---
 
 ## Movement & utility
 
-| Skill | What it does |
-| :-- | :-- |
-| **Jump** | Higher jumping (scales with level). |
-| **Sprint** | Faster sprinting. |
-| **Fly** | Ki flight (toggle with **F**). It has **two modes you can switch with `Alt + F`**: **Exploration flight** for fast, free travel, and **Combat flight** — a momentum-based hover tuned for fighting. See [[Controls|Controls]]. |
-| **Ki Sense** | Sense nearby entities and read their power level; enables lock-on and the ki-sense scan. |
-| **Meditation** | Passive **+7.5% Ki & Stamina regen per level** (10 levels). |
-| **Ki Control** | The foundation for channeling ki — required to charge and use techniques. |
-| **Potential Unlock** | Unlocks your hidden potential for a permanent power boost; maxing it (with a master, requires good alignment) gates further advanced unlocks. |
-| **Instant Transmission** | Teleport. Opens a menu to warp to **any master you've already met** and to **players**; player range scales **+200 blocks per level**. (Default key: **H**.) |
-| **Fusion** | Learn the **Fusion Dance (Metamoru)** — merge with a same-race player into a single stronger character; its level sets how long the fusion lasts. See [[Fusions|Fusions]]. |
+| Skill | Levels | What it does |
+| :-- | --: | :-- |
+| **Jump** | 10 | Higher jumping (scales with level). |
+| **Sprint** | 10 | Faster sprinting (scales with level). |
+| **Fly** | 10 | Ki flight (toggle with **F**; levels increase speed). It has **two modes you can switch with `Alt + F`**: **Search Fly**, a fast, free-steering 360° flight for travel, and **Combat Fly**, a momentum-based hover tuned for fighting. See [[Controls|Controls]]. |
+| **Ki Sense** | 10 | Sense nearby entities and read their power level (default key **F4**). It also sets your **lock-on range** for homing ki attacks: **15 blocks + 5 per level** (+25 for Androids). |
+| **Meditation** | 10 | Passive **+5% Ki & Stamina regeneration per level**. It also gives you a chance to **passively dodge melee attacks**: against players it depends on how much faster you are, against other enemies on how much higher your Battle Power is. Each level lowers the advantage you need and raises the maximum chance (see the speed-dodge keys in [[Combat|Combat]]). |
+| **Ki Control** | 1 | The foundation for channeling ki — required to charge and use ki and strike techniques. |
+| **Potential Unlock** | 13 | Raises your maximum **Power Release** by **5% per level** (from 50% up to 100% at level 10) and makes releasing faster. Levels 1–10 are bought from masters; **level 11** is granted by **Grand Elder Guru** if your alignment is 50 or higher, after which levels 12–13 can be bought (up to 115%). Level 10 is also required for Old Kai's **Ultimate** unlock. |
+| **Instant Transmission** | 10 | **Tap** the key (default **H**) to teleport behind the target you're looking at within **25 blocks + 10 per level** (costs Ki and shares the dash cooldown). From **level 5**, **hold** the key to open a menu and warp to **any master whose Ki you've learned** (by talking to them), to **party members**, or to other players within **200 blocks per level** whose Battle Power is close to yours (90%–125%). From **level 10** masters and party members in other dimensions can be reached too. |
+| **Fusion** | 5 | Learn the **Fusion Dance (Metamoru)** — merge with a same-race player into a single stronger character; its level sets how long the fusion lasts. See [[Fusions|Fusions]]. |
 
 ## Passive combat abilities
 
 These are the "abilities" that quietly modify your combat (bought and leveled like skills):
 
-| Ability | Effect |
-| :-- | :-- |
-| **Ki Boost** | **+25% ki regen per level** while actively charging ki (4 levels). |
-| **Ki Manipulation** | Increases ki-blast damage (**+5% per level**); at level 5+ enables ki weapons and shadow-dummy sparring. |
-| **Ki Infusion** | Adds bonus melee damage equal to **+2.5% of your max Ki per level** (10 levels, up to +25%), spending **2.5%–7.5% of max Ki per hit** (scales with level) — only triggers if you have enough Ki. |
-| **Ki Protection** | Reduces incoming damage by **1% per level** (10 levels, up to 10%), at a Ki cost of **50% of the (pre-reduction) damage blocked** — only triggers if you have enough Ki. |
-| **Defense Penetration** | Ignores **2.5% of enemy defense per level**. |
-| **Healing Reduction** | Your hits reduce the target's healing by **2% per level**. |
+| Ability | Levels | Effect |
+| :-- | --: | :-- |
+| **Ki Boost** | 4 | **+25% Ki regeneration per level** while actively charging Ki. Does not affect passive regeneration. |
+| **Ki Manipulation** | 10 | Lets you form **ki weapons** (Ki Blade, Ki Scythe, Ki Claw Lance) from the **Ki Weapons** entry of the radial menu while your main hand is empty; their damage is your Ki Damage × the weapon's scaling × **10% per level** (see `kiWeaponsConfig` in [[Combat|Combat]]). It also raises basic ki-blast damage (**+5% of your Ki Damage per level**). At **level 5+** it unlocks shadow-dummy sparring. |
+| **Ki Infusion** | 10 | Adds bonus melee damage equal to **2.5% of your max Ki per level** (up to +25%), spending **2.5%–7.5% of max Ki per hit** (scales with level) — only triggers if you have enough Ki. |
+| **Ki Protection** | 10 | Reduces incoming damage by **2.5% per level** (up to 25%), at a Ki cost of **15% of the incoming damage**. With too little Ki the reduction is scaled down to what you can pay. |
+| **Defense Penetration** | 10 | Ignores **2.5% of enemy defense per level**. Together with the [[Enchantments|enchantment]] of the same name and other sources it is capped at 50%. |
+| **Healing Reduction** | 10 | Your hits reduce the target's healing (health regeneration and food healing) by **2% per level** for 6 seconds. Stacks with the enchantment of the same name, capped at 40%. |
 
-## Offensive techniques
+> The Ki Infusion and Ki Protection percentages are the defaults from [[Combat|Combat]] (`kiInfusion*` and `kiProtection*` keys).
 
-Ki attacks (Kamehameha, Galick Gun…) and strike attacks (Dragon Fist, Meteor…) have their own page, with the full list and which master teaches each: **[[Techniques|Techniques]]**.
+## Offensive & evasive techniques
+
+Ki attacks (Kamehameha, Galick Gun…), strike attacks (Dragon Fist, Meteor…) and evasion techniques (Solar Flare, Afterimage…) have their own page, with the full list and which master teaches each: **[[Techniques|Techniques]]**.
 
 ## Stack forms & transformations
 
-**Kaioken** and **Ultimate** (stack forms), and the Super/God/Legendary/Android transformations, are covered in **[[Transformations & Mastery|Transformations-and-Mastery]]**.
+**Kaioken** and **Ultimate** (stack forms), and the Super/God/Legendary/Android transformation skills, are covered in **[[Transformations & Mastery|Transformations-and-Mastery]]**.
 
 ---
 
-# Racial passives (race abilities)
+# Racial skills
 
-Every race has a **racial skill** — its signature ability. Some are **always-on passives**; others are **active** and are triggered from the racial-skill radial and by defeating valid targets. Full default values live in [[General Server|general-server]] (`racialSkills`).
+Every race has a **racial skill** made of several passives and, for most races, an active ability used from the action menu (**X**, then **G**). Quick overview:
 
-## How each works, and its limit
+| Race | Racial skill highlights |
+| :-- | :-- |
+| **Human** | Blood-Fueled Ki (cheaper ki attacks paid partly with health), Fast Learner, Adrenaline. Androids get Android Core and the Absorption Barrier instead of Blood-Fueled Ki. |
+| **Saiyan** | Zenkai (survive a lethal blow and come back stronger) and Limitless Power. |
+| **Namekian** | Assimilation, Regeneration, Water Affinity. |
+| **Frost Demon** | Prodigious Strength (+25% TP), Evolutionary Mastery, Hardened Body, Power Reserve. |
+| **Bio-Android** | Bio-Evolution: Vital Drain, Self-Destruct or Summon Cell Jr. depending on your form. |
+| **Majin** | Absorption, Sweet Tooth, Healing Magic. |
+| **Glind** | All passive: Divine Ki (hidden from Ki Sense, Scouters and Instant Transmission), Celestial Body, Divine Punishment, Light and Darkness. |
 
-| Race | Racial ability | How to use | Limit |
-| :-- | :-- | :-- | :-- |
-| **Human** | **Blood-Fueled Ki** — ki attacks cost **25% less Ki**, drawing the difference from your **HP** (12.5% of the original cost) and adding that drained HP as **bonus flat damage** on the attack's first hit. As an **Android**, the discount rises to 50% and ki regen doubles, but ki attacks deal 15% less damage (and the HP-drain/bonus-damage part no longer applies) | Always-on passive; triggers on ki attack charge/fire. | — |
-| **Frost Demon** | **Training Boost** (×1.25 TP gain) | Always-on passive. | — |
-| **Saiyan** | **Zenkai** — permanent **+10% STR/SKP/PWR** and 20% heal | Triggers automatically when you **recover from near death**. 900s cooldown between gains. | **3 times** |
-| **Namekian** | **Assimilation** — permanent **+15% STR/SKP/PWR** and 35% heal | Activate the racial skill, then **absorb another Namekian** (player or, optionally, Namek NPC). Namekians also regenerate. | **4 times** |
-| **Majin** | **Absorption** — copies **4% of a target's stats** (+ **Revive** from a blob) | Activate, then **absorb** a target (works on mobs too). Revive is a separate 1-hour-cooldown self-revive. | **3 times** |
-| **Bio-Android** | **Drain** — drain a living target (25%) to empower yourself | Activate and hit/finish a valid target. | Cooldown-based (180s) |
-
-The **Zenkai/Assimilation/Absorption** permanent boosts share a **racial-skill counter** — once you hit the limit (3 or 4), you can't gain more.
-
-## Resetting racial passives
-
-Reached your cap, or want to re-earn your boosts? You can **reset the racial-skill counter** two ways:
-
-- **Wish** — the **"Reset Racial Skill"** wish, available from **both Shenron and Porunga**, clears your accumulated racial boosts back to zero (see [[Dragons & Wishes|Dragons-and-Wishes]]).
-- **Command** — `/dmzracialskill reset` (server/admin; see [[Commands|Commands]] and [[Permissions|Permissions]]).
-
-After a reset your counter returns to 0 and you can build the boosts up again.
+Full details, limits, resets (wish or `/dmzracial reset`) and every config key: **[[Racial Skills|Racial-Skills]]**.
 
 ---
 
-Related: [[Masters|Structures]] · [[Skills|Skills]] · [[Races|Races]] · [[Stats & Attributes|Stats-and-Attributes]] · [[Transformations & Mastery|Transformations-and-Mastery]] · [[Dragons & Wishes|Dragons-and-Wishes]]
+Related: [[Masters|Masters]] · [[Skills|Skills]] · [[Techniques|Techniques]] · [[Racial Skills|Racial-Skills]] · [[Races|Races]] · [[Stats & Attributes|Stats-and-Attributes]] · [[Transformations & Mastery|Transformations-and-Mastery]]
