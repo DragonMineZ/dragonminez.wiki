@@ -4,7 +4,7 @@
 
 Location: `config/dragonminez/general-user.json` in the client's game folder.
 
-Almost every option here can be changed in-game from the **Configuration** screen of the character menu (Interface, Gameplay and Visuals categories), which saves this file for you. Editing the file by hand is only needed for the few keys that have no button.
+Almost every option here can be changed in-game from the **Configuration** screen of the character menu (Interface, Gameplay, Visuals and Audio categories), which saves this file for you. Editing the file by hand is only needed for the few keys that have no button.
 
 > The HUD layout (style, position and scale of every HUD element) is not stored here: it lives in `config/dragonminez/hud_layout.json` and is edited with the HUD editor. See [[HUD and HUD Editor|HUD-and-HUD-Editor]].
 
@@ -15,6 +15,8 @@ Almost every option here can be changed in-game from the **Configuration** scree
   "configVersion": "2.2.0",
   "firstPersonAnimated": true,
   "impactFramesEnabled": false,
+  "reserveFirstHotbarSlot": false,
+  "kiSoundVolume": 100,
   "alwaysVisibleHudValues": false,
   "hideHudNumbers": false,
   "partyMarkers": true,
@@ -81,6 +83,7 @@ The **HUD Layout** button in the same category opens the HUD editor ([[HUD and H
 | `overShoulderSide` | Number | `1.45` | Over Shoulder Camera | Camera sideways offset. |
 | `overShoulderSmoothing` | Number | `0.4` | Over Shoulder Camera | How quickly the camera follows (higher = snappier). Values `≤ 0` reset to `0.4`; capped at `1.0`. |
 | `rhythmAudioOffsetMs` | Integer | `60` | Rhythm minigame calibration | Audio delay compensation for the Rhythm training minigame, in milliseconds. Set by the calibration screen of that minigame. |
+| `reserveFirstHotbarSlot` | Boolean | `false` | Reserve First Hotbar Slot | Keeps hotbar slot 1 free: items you pick up, quest rewards and `/give` never go into it. The choice is sent to the server and saved with your player data. |
 
 When the server has [[Dynamic Growth|Dynamic-Growth]] enabled, the Gameplay category also shows one **Stat Growth** toggle per stat. Those toggles are stored in your player data on the server, not in this file.
 
@@ -96,6 +99,12 @@ When the server has [[Dynamic Growth|Dynamic-Growth]] enabled, the Gameplay cate
 | `firstPersonAnimated` | Boolean | `true` | Use Animated First Person Model | Uses the animated DMZ model in first person. |
 | `taiyokenInvertPalette` | Boolean | `false` | Solar Flare - Invert Palette | Inverts the colors of the Solar Flare (Taiyoken) blinding flash. |
 | `hairPhysicsQuality` | String | `"HIGH"` | — (file only) | Hair physics quality: `HIGH`, `LOW` or `OFF`. `LOW` uses fewer simulation steps; far-away players always use reduced or no physics. Unknown values count as `HIGH`. |
+
+## Audio
+
+| Key | Type | Default | In-game option | Description |
+| :-- | :-- | :-- | :-- | :-- |
+| `kiSoundVolume` | Integer | `100` | Ki Sound Volume (%) | Volume of DMZ's ki sounds (charging, ki blasts, beams and lasers), from `0` to `100` %, on top of Minecraft's own volume sliders. |
 
 ## Removed and moved keys
 

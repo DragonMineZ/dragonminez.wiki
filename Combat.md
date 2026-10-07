@@ -41,7 +41,6 @@ For how defense and mitigation are applied step by step, see [[Stats & Attribute
 | `defenseDecayOnGuardBreak` | Number | `0.66` | Fraction of your defense **lost** for hits taken while guard-broken. |
 | `flatMitigationMaxAbsorbFraction` | Number | `0.82` | Max fraction of a hit that flat defense can absorb (clamped `0.0`-`1.0`). |
 | `defenseReductionScale` | Number | `0.11` | Scale of the percentage-reduction curve, relative to the expected max defense (clamped to `>= 0.01`). Lower = defense reaches high reductions sooner. |
-| `flatMitigationFactor` | Number | `0.10` | Scale of the "Flat Mitigation" value shown in the character stats screen (clamped to `>= 0.0`). |
 | `cancelDamageEventIfMitigationTooHigh` | Boolean | `true` | Fully negates hits that are tiny compared to your flat defense. |
 | `cancelDamageMitigationThreshold` | Number | `2.5` | A hit is negated when your flat defense is at least this many times the incoming damage (minimum `1.0`). |
 | `enableAdaptativeDefenseMitigation` | Boolean | `true` | Extra reduction for hits that are small compared to your flat defense. |
@@ -103,7 +102,7 @@ Speed comes from Resistance (see [[Stats & Attributes|Stats-and-Attributes]]). P
 | Key | Type | Default | What it does |
 | :-- | :-- | :-- | :-- |
 | `enablePerfectEvasion` | Boolean | `true` | Master toggle for the perfect-evasion timing mechanic. |
-| `perfectEvasionWindowMs` | Integer | `200` | Timing window (ms) for perfect evasion. |
+| `perfectEvasionWindowMs` | Integer | `200` | Timing window (ms) for perfect evasion. After a perfect evasion, the next one can't trigger for 1.5 s (a dash during that time is a normal dash). |
 | `dashCooldownSeconds` | Integer | `4` | Cooldown for a single dash (also used by the Instant Transmission tap). |
 | `doubleDashCooldownSeconds` | Integer | `12` | Cooldown for a double dash. |
 | `teleportCooldownSeconds` | Integer | `30` | Cooldown after an Instant Transmission warp to a master or player. |
@@ -140,7 +139,7 @@ An Android's Absorption Barrier can also force a Ki Surge when it overflows (see
 | Key | Type | Default | What it does |
 | :-- | :-- | :-- | :-- |
 | `combatFlyAutoSwitchOnDamage` | Boolean | `true` | When you take or deal damage while flying in Search Fly, you're switched to Combat Fly. |
-| `combatFlyLockSeconds` | Integer | `8` | How long you stay locked in Combat Fly after an auto-switch. |
+| `combatFlyLockSeconds` | Integer | `8` | How long you stay locked in Combat Fly after an auto-switch. With **Mode Lock** on (radial menu), you go back to the flight mode you locked once this ends. |
 | `combatFlyBaseSpeed` | Number | `0.30` | Base combat-flight speed. |
 | `combatFlySprintSpeed` | Number | `0.50` | Combat-flight speed while sprinting. |
 | `combatFlyHoldSpeedMultiplier` | Number | `1.6` | Speed multiplier while holding the movement key. |
@@ -155,6 +154,8 @@ An Android's Absorption Barrier can also force a Ki Surge when it overflows (see
 | `upswingMultiplier` | Number | `0.5` | Scales the short attack cooldown applied when you stop breaking a block, relative to your normal attack cooldown (clamped `0.2`-`1.0`). |
 | `allowAttackingMount` | Boolean | `false` | Whether players can attack while mounted. |
 | `attackIntervalCap` | Integer | `2` | Minimum ticks between attacks, however high your attack speed is. |
+
+**Melee windup.** A melee swing lands a moment after you press attack: the windup is the swing animation's length × the attack's `upswing` value from its [[weapon attributes|Weapon-Attributes]] × 0.95, between **3 and 7 ticks**. The server times the windup (with some tolerance for lag) and checks every target against the real attack hitbox and line of sight before the hit counts. You can't deal melee damage while blocking, and starting to block cancels a swing in progress.
 
 ## Ki weapons (`kiWeaponsConfig`)
 

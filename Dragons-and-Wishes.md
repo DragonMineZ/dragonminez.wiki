@@ -8,9 +8,11 @@ DMZ has **two wish-granting dragons**. You summon one by gathering that world's 
 
 1. **Collect all 7 Dragon Balls** of a set — they are scattered around the world spawn of the matching world (`dbSpawnRange`, default `1000` blocks; `dragonBallSets` copies of each ball, default `1` — see [[General Server|general-server]] `worldGen`).
 2. Use a **Dragon Radar** to locate them (see [[Items|Items]]).
-3. **Place all seven balls** within 5 blocks of each other and **right-click one** to summon the dragon.
+3. **Place all seven balls** within 5 blocks of each other. Once the whole set is together, the balls **light up** with a pulsing glow and chime — then **right-click one** to summon the dragon.
 4. **Pick your wishes** in the wish screen: left-click a wish to pick it, right-click to remove your last pick of that wish. Only the player who summoned the dragon can make the wish.
 5. The balls scatter again afterwards (controlled by the `generateDragonBalls` toggle).
+
+While a dragon is out, the **sky of that world turns dark** — a starry night sky over the whole dimension. It's only visual: the world's time doesn't change, so it doesn't bring night mobs, and the sky fades back once the dragon leaves. After the wish the weather clears and the dragon fades away in a white flash.
 
 If nobody makes a wish, the dragon leaves after **10 minutes** and the balls scatter again.
 
@@ -30,7 +32,7 @@ Server operators can check and repair the scattered balls with `/dmzdragonballs`
 **Wishes:**
 
 - **16 Senzu Beans**
-- **5,000 Training Points**
+- **Power Boost** — **×100 Attributes**: half as Attribute Points and half as the Training Points those Attributes would cost you right now; hover it in the wish screen for the exact amounts (see [[Stats & Attributes|Stats-and-Attributes#attribute-points-and-attributes-rewards]])
 - The **Power Pole** (Nyoibo)
 - **16 Fruits of the Tree of Might**
 - **4 Namek Radar CPUs** (T2 Radar CPU)
@@ -55,7 +57,7 @@ Server operators can check and repair the scattered balls with `/dmzdragonballs`
 **Wishes:**
 
 - **32 Senzu Beans**
-- **15,000 Training Points**
+- **Power Boost** — **×75 Attributes**, split the same way
 - The **Brave Sword**
 - **Reset Passive**
 - **Re-customize** your character's appearance

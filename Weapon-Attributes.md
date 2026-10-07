@@ -59,7 +59,7 @@ Each entry describes one swing variant. DMZ checks `conditions` top-to-bottom an
 | `hitbox` | String | `FORWARD_BOX` (box extending forward, closest to vanilla), `VERTICAL_PLANE` (vertical sweeping slash), or `HORIZONTAL_PLANE` (wide horizontal sweep). |
 | `damage_multiplier` | Number | Multiplier on the weapon's base damage (default `1.0`). |
 | `angle` | Number | Swing arc in degrees. |
-| `upswing` | Number | Cooldown multiplier: `cooldownTicks = (1 / (4 - attackSpeed)) * 20 * upswing`. Lower = faster follow-up. |
+| `upswing` | Number | Cooldown multiplier: `cooldownTicks = (1 / (4 - attackSpeed)) * 20 * upswing`. Lower = faster follow-up. It also sets the swing's **windup** (the delay before the hit lands): animation ticks × `upswing` × 0.95, clamped to 3–7 ticks. |
 | `animation` | String | GeckoLib animation name. Validated against `animations/*.json`; if there's no exact match, DMZ fuzzy-matches (Levenshtein distance) after stripping known prefixes (`dragonminez:`, `bettercombat:`, `combat.`). |
 | `swing_sound` / `impact_sound` | `{ "id", "volume"*, "pitch"*, "randomness"* }` | Sound played on swing/impact. `volume`/`pitch` default `1.0`, `randomness` defaults `0.1`. |
 

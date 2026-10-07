@@ -33,7 +33,7 @@ DMZ's default key bindings and key combinations. Everything here is **rebindable
 | Key | Action |
 | :-- | :-- |
 | **F** | Toggle **Flight** on/off (needs the Fly and Ki Control skills, and at least 5% Power Release to take off). |
-| **Alt + F** | **Switch flight mode** between **Combat Fly** and **Search Fly** (see [[Skills & Abilities|Abilities]]). |
+| **Alt + F** | **Switch flight mode** between **Combat Fly** and **Search Fly** (see [[Skills & Abilities|Abilities]]). The flight mode, flight speed cap and flight **Mode Lock** are also in the Utility Menu under **Movement → Fly** (see [[Menu|Menu]]). |
 | **F4** | **Ki Sense** — cycle the Ki Sense display (needs the Ki Sense skill). While wearing a **scouter** it toggles the scouter readout instead. |
 
 ## Instant Transmission (H)
@@ -56,7 +56,8 @@ Save techniques to slots in the Skills menu and fire them with a modifier + numb
 
 | Keys | Action |
 | :-- | :-- |
-| **A / S / K / L** | **Rhythm** minigame lanes 1–4 (rebindable; they only work inside the minigame, so they don't clash with movement). In the song list, **Up/Down** browse songs and **Left/Right** change the difficulty. |
+| **A / S / K / L** | **Rhythm** minigame lanes 1–4 (rebindable; they only work inside the minigame, so they don't clash with movement). The arrow keys **← ↓ ↑ →** also play lanes 1–4. Each lane shows its key as printed on your keyboard layout. In the song list, **Up/Down** browse songs and **Left/Right** change the difficulty. |
+| **A–Z / 0–9** | **Shadow Boxing** minigame: type the combo shown on screen. Letters follow your keyboard layout (AZERTY, QWERTZ…): press the key that has that letter printed on it. |
 | **Space** | **Precision** minigame: click at the mouse position. |
 | **Enter / Space** | Start a minigame from its rules panel. |
 | **Esc** | Pause a running minigame (Resume or Finish from the pause panel). |

@@ -77,13 +77,15 @@ Inside `dragonminez/quests/saga_my_saga/`, one file per quest, named so they sor
     { "type": "KILL", "entity": "dragonminez:saga_raditz", "count": 1, "health": 450.0, "meleeDamage": 22.0, "kiDamage": 39.0 }
   ],
   "rewards": [
-    { "type": "TPS", "amount": 2400 },
+    { "type": "ATTRIBUTES", "amount": 10 },
     { "type": "ITEM", "item": "dragonminez:senzu_bean", "count": 1 }
   ]
 }
 ```
 
 A saga quest is identified as `<sagaId>:<id>` (e.g. `my_saga:1`), using the numeric `id`, not the filename — two files with the same `id` in one folder overwrite each other.
+
+To **insert** a quest between two existing ones, give it a new, unused `id` and a filename that sorts between them (DMZ's own sagas do this: Frieza Saga quest 17 is `01b_scout_the_ruined_village.json`, between `01_...` and `02_...`). Renumbering the existing quests instead would break saved progress and every `SAGA_QUEST` condition or form requisite that points at them.
 
 Saga quests and sidequests share the exact same schema — the fields below apply to both.
 
@@ -172,7 +174,9 @@ Each entry in `rewards` needs a `type` plus its fields. Every reward type also a
 | :-- | :-- | :-- |
 | `ITEM` | `item`, `count`* (default `1`) | Grants an item stack. |
 | `GENERIC_ITEM` | `itemReward` (an item object) | Grants an item with enchantments, potion data or an armor trim. See [Item objects](#item-objects). |
-| `TPS` | `amount` | Grants training points. |
+| `ATTRIBUTES` | `amount` | Grants Attributes, the reward every default quest uses: `amount × attributeRewardPointRatio` (default half, rounded down) as Attribute Points, and the rest as the TP those stat points would cost the player when claiming. That TP is not boosted again and not shared with the party. The tooltip shows the split. See [[Stats & Attributes\|Stats-and-Attributes]]. |
+| `ATTRIBUTE_POINTS` | `amount` | Grants Attribute Points only (placed by the player in the stats menu). |
+| `TPS` | `amount` | Grants a fixed amount of training points (goes through the server's `STORY` TP boosts). |
 | `ALIGNMENT` | `amount` | Adjusts player alignment (can be negative). |
 | `SKILL` | `skill`, `level` | Raises a skill to at least this level. |
 | `TRANSFORMATION` | `formGroup`, `formName`, `mastery`* (default `100.0`), `stack`* (default `false`) | Unlocks a form of the player's race (or a stack form if `stack: true`): levels the group's form skill up to that form and grants at least that much mastery. Forms listed in the form's `formRequisite` are raised to the mastery they require too. Aliases: `form_group`/`group`, `form_name`/`form`. |
@@ -189,7 +193,7 @@ Every reward: `difficulty`* — an **allow-set** of difficulties this reward is 
 
 > **Old files:** older quest files wrote the difficulty as a prefix on the type (`"hard:ITEM"`, `"normal:ITEM"`). Those files still load: `hard:` means Hard-only and `normal:` means Easy + Normal, unless the reward also has a `difficulty` field. New files should use the `difficulty` field.
 
-`ITEM`, `GENERIC_ITEM`, `TPS` and `ALIGNMENT` amounts are scaled by the `questRewardMultiplier` of the difficulty the quest was started on (`easyModeQuestRewardMultiplier` / `hardModeQuestRewardMultiplier` in `general-server.json`). `TPS` rewards are additionally multiplied by `storyResetTPMultiplier` (default `0.5`) once per story reset. `SKILL`/`TRANSFORMATION`/`KI_TECHNIQUE`/`COMMAND` are unlock-type rewards and are never scaled.
+`ITEM`, `GENERIC_ITEM`, `TPS`, `ATTRIBUTES`, `ATTRIBUTE_POINTS` and `ALIGNMENT` amounts are scaled by the `questRewardMultiplier` of the difficulty the quest was started on (`easyModeQuestRewardMultiplier` / `hardModeQuestRewardMultiplier` in `general-server.json`). `TPS`, `ATTRIBUTES` and `ATTRIBUTE_POINTS` rewards are additionally multiplied by `storyResetTPMultiplier` (default `0.5`) once per story reset. `SKILL`/`TRANSFORMATION`/`KI_TECHNIQUE`/`COMMAND` are unlock-type rewards and are never scaled.
 
 **Rewards are per player.** Every party member claims their own rewards when the quest is done (from the quest log, or from the turn-in NPC with `claim_mode: NPC_ONLY`).
 
@@ -289,7 +293,7 @@ Example (`dragonminez/sidequests/collection/bulma_gero_blueprints.json`):
     { "type": "TALK_TO", "npcId": "bulma" }
   ],
   "rewards": [
-    { "type": "TPS", "amount": 56000 }
+    { "type": "ATTRIBUTES", "amount": 25 }
   ]
 }
 ```
@@ -321,7 +325,7 @@ A repeatable errand, delivered to an NPC:
 
 `quest_giver` and `turn_in` reference an NPC by id — the same id used by quest NPC entities and master/trainer NPCs (`TALK_TO` and `DELIVER` objectives use the same ids). DMZ indexes quests by both fields so an NPC can show "available quest" markers and accept turn-ins without extra wiring on your end. Both fields are optional; omit or set `null` if the quest isn't tied to an NPC (e.g. a purely exploration/kill-based saga quest).
 
-Talking to the giver opens its dialogue, where the **Quests** option lists the quests it offers, the ones in progress and the ones ready to turn in, plus its **locked** quests: hovering one shows what is missing (for example the saga quest or side quest to complete first), and a completed `repeatable` quest shows a countdown until it can be taken again. Locked `secret` quests are not listed. If the giver is a master with an alignment requirement (Goku, Gohan, King Kai, Old Kai, Roshi and Krillin need **61+**, Cell and Frieza **40 or less** — see [[Masters|Masters]]), its quests can only be started while the player's alignment fits, from any screen; quests already in progress can still be turned in.
+Talking to the giver opens its dialogue, where the **Quests** option lists the quests it offers, the ones in progress and the ones ready to turn in, plus its **locked** quests: hovering one shows what is missing (for example the saga quest or side quest to complete first), and a completed `repeatable` quest shows a countdown until it can be taken again. Locked `secret` quests are not listed. The list is sorted by when each quest opens up in the story (saga order, then quest order, then level requirement), so an NPC's early quests come first. If the giver is a master with an alignment requirement (Goku, Gohan, King Kai, Old Kai, Roshi and Krillin need **61+**, Cell and Frieza **40 or less** — see [[Masters|Masters]]), its quests can only be started while the player's alignment fits, from any screen; quests already in progress can still be turned in.
 
 ## Unknown/misspelled keys are reported, not silently ignored
 

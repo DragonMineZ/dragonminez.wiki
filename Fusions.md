@@ -14,6 +14,7 @@ The classic dance fusion. It uses the **Fusion** skill, costs nothing but timing
 
 - Both players must have the **Fusion** [[skill|Abilities]] learned (taught by Goku; its level sets how long the fusion lasts).
 - **Both players must be the same race.**
+- **Both players must be in the same form** — both in base form, or both in the same transformation and the same stack form (e.g. both Super Saiyan 2 with Kaioken). The fusion is born in that form.
 - Neither player may be an **upgraded Android** (androids can't dance).
 - The two players' total stats must be **close enough** — if the gap is larger than the `metamoruFusionThreshold` (default **50%**), the dance fails with a "level gap" message.
 - Neither player may already be fused, be **in combat**, or be on **Fusion cooldown**.
@@ -22,8 +23,8 @@ The classic dance fusion. It uses the **Fusion** skill, costs nothing but timing
 
 1. Both players open the **Combat Radial** (**X**) and select the **Fusion** action.
 2. Both players **hold the Action key (G)** to charge the dance. While charging you're locked in place and facing is frozen (the pose).
-3. Stand **close together** (within ~5 blocks). When one player reaches a **full charge** while the partner is at least **half-charged and still charging**, the fusion triggers.
-4. **The player who completes the charge first (pressed and filled `G` first) becomes the leader** and controls the fused body; the partner rides along as a passenger.
+3. Two players charging the dance **within 8 blocks** of each other pair up: both turn to face the same way, side by side, and glide into place so their fingertips meet at the end of the dance (if one of the spots is blocked or has no ground, they only turn). Both charges restart together, so the full dance always plays before the fusion. If the two can't fuse (different race or form, an Android, too big a stat gap), both get the reason right away and nobody moves.
+4. When one player reaches a **full charge** while the partner, **within ~5 blocks**, is at least **half-charged and still charging**, the fusion triggers. **The player whose charge fills first becomes the leader** and controls the fused body; the partner rides along as a passenger.
 
 **Result**
 
@@ -84,7 +85,7 @@ The fused character is the **leader's** body with both fighters' power:
 - **Race, class and stats** stay the leader's, plus the fusion bonus above.
 - **Skills** use the higher level of the two players, and **techniques** from both are available (the partner's revive technique excepted). Mastery and technique experience earned while fused are kept when you split.
 - **Transformations:** form masteries are combined (the higher of the two). When the two players are **different races**, the leader can also use the **partner's race forms** at the partner's skill levels and mastery — e.g. a Frost Demon fused with a Saiyan can go Super Saiyan. Android forms are never shared, and a Mutant partner only lends its own race's legendary forms.
-- **Appearance:** body, hair and aura colors are blended 50/50 and one eye takes the partner's eye color. If both players have hair, the hairstyles are **merged** into a two-tone fused hairstyle; racial traits the leader lacks (a Saiyan tail, ears, antennae, horns, wings…) are borrowed from the partner. Partner-race forms keep their model but use the leader's skin and face.
+- **Appearance:** body, hair and aura colors are blended 50/50 and one eye takes the partner's eye color. If both players have hair, the hairstyles are **merged** into a two-tone fused hairstyle; racial traits the leader lacks (a Saiyan tail, ears, antennae, horns, wings…) are borrowed from the partner. Partner-race forms keep their model but use the leader's skin and face, while the extra parts of that model (horns, wings, tails…) keep the partner race's own texture.
 - **Name:** the fused character's name combines half of each player's name.
 - **TP:** the partner receives **half** of the TP the leader earns.
 - You **can't** buy or upgrade skills, create/import/delete techniques, or take Dr. Gero's android upgrade while fused.
@@ -104,7 +105,7 @@ The **Fusion cooldown** only blocks the Fusion Dance. A dance fusion puts both p
 | | **Fusion Dance (Metamoru)** | **Potara (Pothala)** | **Medi-Bug Beetles** |
 | :-- | :-- | :-- | :-- |
 | Needs | **Fusion skill** on both players | A **pair of Potara earrings** (Porunga wish) | A **pair of beetles** (Demon Realm traders, Medi-Bug Market quest) |
-| Same race required? | **Yes** | No | No |
+| Same race required? | **Yes** (and the same form) | No | No |
 | Stat gap limit | **Yes** (default 50%) | No | No |
 | Upgraded Androids | **Can't** fuse | Can fuse | Can fuse |
 | How to start | Both select Fusion in the radial and **hold G** close together | Both **wear matching earrings** and get near each other | Both **eat** matching beetles within 30 s, within 20 blocks |

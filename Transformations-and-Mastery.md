@@ -11,7 +11,7 @@ Every race in DMZ has **transformations**, organized into **form groups**. Each 
   3. Its **story requisite**, if it has one — the form stays locked until you complete a specific saga quest (see [Story requisites](#story-requisites)).
 - While transformed you pay an upkeep drain (shown below). **Mastery lowers this cost** — see [Mastery](#mastery).
 - Locked forms show what they are waiting for in the Skills menu (e.g. *"Locked until: Frieza Saga - Quest 10"*).
-- **Transitions are gradual:** while you charge a form, your colors and model size (hitbox included) blend toward the target form; reverting shrinks and fades you back over about a second.
+- **Transitions are gradual:** while you charge a form, your colors and model size (hitbox included) blend toward the target form, and a form with a different body (e.g. a buffed or giant model) morphs into shape as the charge fills; reverting shrinks, fades and morphs you back over about a second.
 
 > To **earn** TP and mastery, see the dedicated page: **[[Training Points & Mastery|Training-Points-and-Mastery]]**.
 >
@@ -28,15 +28,15 @@ Most race transformations are tied to your progress in the **story mode** ([[Sag
 | Complete this quest | To unlock |
 | :-- | :-- |
 | Classic Saga – Quest 46 *Training at the Lookout* | Human **Buffed** · Saiyan **Super Saiyan** · Namekian **Giant** · Frost Demon **Second Form** · Majin **Kid Majin** · Bio-Android **Semi-Perfect** · Glind **Buffed** |
-| Saiyan Saga – Quest 4 *Gohan's Hidden Power* | Saiyan **SSJ Grade 2** |
-| Saiyan Saga – Quest 12 *Defeat Oozaru Vegeta* | Human **Full Power** · Saiyan **SSJ Grade 3** · Frost Demon **Third Form** · Glind **Out of Control** |
-| Frieza Saga – Quest 2 *Cui's Pursuit* | Saiyan **SSJ Mastered** |
-| Frieza Saga – Quest 5 *Zarbon's True Form* | Saiyan **SSJ 2** · Majin **Evil Majin** · Bio-Android **Perfect** |
+| Saiyan Saga – Quest 12 *Defeat Oozaru Vegeta* | Human **Full Power** · Saiyan **SSJ Grade 2** · Frost Demon **Third Form** · Glind **Out of Control** |
+| Frieza Saga – Quest 5 *Zarbon's True Form* | Saiyan **SSJ Grade 3** · Majin **Evil Majin** · Bio-Android **Perfect** |
 | Frieza Saga – Quest 10 *Captain Ginyu* | Human **Overdrive** · Android **Super Android** · Namekian **Full Power** · Frost Demon **Final Form** · Glind **Super** |
-| Frieza Saga – Quest 13 *Frieza's Rising Horror* | Saiyan **SSJ 3** · Frost Demon **Full Power** · Majin **Super Majin** · Bio-Android **Super Perfect** · Glind **Absorption** |
-| Android Saga – Quest 2 *King Cold* | Saiyan **Golden Oozaru** |
-| Android Saga – Quest 6 *Dr. Gero* | Human **Solaris** · Android **Fused Android** |
-| Android Saga – Quest 11 *Semi-Perfect Cell* | Saiyan **SSJ 4 [GT]** and **SSJ 4 [D]** · Namekian **Super Namekian** · Frost Demon **Fifth Form** · Majin **Ultra Majin** · Bio-Android **Ultra Perfect** · Glind **True Form** |
+| Android Saga – Quest 4 *Three Years of Preparation* | Saiyan **SSJ Mastered** |
+| Android Saga – Quest 15 *Super Perfect Cell* | Saiyan **SSJ 2** |
+| Buu Saga – Quest 1 *Train with Goten and Gohan* | Saiyan **SSJ 3** and **Golden Oozaru** · Android **Fused Android** · Frost Demon **Full Power** · Majin **Super Majin** · Bio-Android **Super Perfect** · Glind **Absorption** |
+| Buu Saga – Quest 35 *Return to Earth* | Human **Solaris** · Saiyan **SSJ 4 [GT]** and **SSJ 4 [D]** · Namekian **Super Namekian** · Frost Demon **Fifth Form** · Majin **Ultra Majin** · Bio-Android **Ultra Perfect** · Glind **True Form** |
+
+The quest number is the one shown in the lock message; quests added later in a saga keep their own number (see [[Sagas|Sagas]]). The last form of each race (the Buu Saga – Quest 35 row) is its **top tier**: it is the strongest form, but [Ultimate](#stackable-forms) never copies it.
 
 Oozaru, the Legendary lines and the stack forms (Kaioken, Ultimate) have no story requisite.
 
@@ -144,7 +144,7 @@ The "Ki drain" numbers in the tables above are **base** values. What you actuall
 
 - **Which resource** — most forms drain **Ki (energy)**; a few drain **stamina** or **health** instead (e.g. Kaioken drains health). A **negative** value *restores* the resource (Metal Frost-Demon forms).
 - **Power Release** — the drain scales directly with your current **power release** (the % you charge with **C**). Fighting at 100% release costs the most; powering down lowers upkeep.
-- **Your offensive power** — the stronger your STR/SKP/PWR relative to your max Ki, the more the form costs to hold (a square-root scaling). A percentage of your **max Ki** is also added on top, so bigger pools pay bigger upkeep.
+- **Your offensive power** — the stronger your base STR/SKP/PWR (your stats, class scalings and power release, **not** the form's own multipliers) relative to your max Ki, the more the form costs to hold (a square-root scaling). A stronger form doesn't cost more just for being stronger: its own drain value sets the price. A percentage of your **max Ki** is also added on top, so bigger pools pay bigger upkeep.
 - **Mastery** — this is the discount. As a form's mastery climbs, its cost multiplier drops toward **×0.75** at 100% mastery (see [Mastery](#mastery)). A well-mastered form is much cheaper to sustain.
 - **Stacking** — layering a stack form (Kaioken, etc.) multiplies the drain of **both** the base form and the stack (each form's `stackDrainMultiplier`, ×2.0 by default), which is why stacked transformations burn resources fast.
 - **Server baseline** — a global `baselineFormDrain` (combat config) and equipped-[[Weights|Weights]] load further scale everything.
@@ -172,7 +172,7 @@ TP per Kaioken tier: 1,000 · 1,500 · 2,500 · 4,000 · 7,500. Each Kaioken tie
 
 To stack, **both** your current form and the stack form need at least **25% mastery** (`stackOnMastery`); otherwise the stack form is dropped when you transform.
 
-**Ultimate** can't be bought with TP. It's unlocked by clearing **Old Kai's Ultimate Challenge** (see [[Training Points & Mastery|Training-Points-and-Mastery]]) with **alignment above 61** and **Potential Unlock level 10**. It isn't used on top of another form: it takes the multipliers of your **best unlocked form** (with its mastery) and adds **+1.0** to its STR/SKP/PWR multipliers, with no drain. Set `ultimateFormFixedValue` in [[General Server|general-server]] to make it a fixed multiplier instead.
+**Ultimate** can't be bought with TP. It's unlocked by clearing **Old Kai's Ultimate Challenge** (see [[Training Points & Mastery|Training-Points-and-Mastery]]) with **alignment above 61** and **Potential Unlock level 10**. It isn't used on top of another form: it takes the multipliers of your **best unlocked form** (with its mastery) and adds **+1.0** to its STR/SKP/PWR multipliers, with no drain. Each race's **top tier** (SSJ 4, Solaris, Super Namekian, Fifth Form, Ultra Majin, Ultra Perfect, True Form) is never copied. Ultimate has no mastery of its own: it charges, and transforms instantly, as fast as the form it copies. Set `ultimateFormFixedValue` in [[General Server|general-server]] to make it a fixed multiplier instead.
 
 ---
 
@@ -180,8 +180,8 @@ To stack, **both** your current form and the stack form need at least **25% mast
 
 Every race has a **Legendary form** line with 3 levels (Glind get two alternative forms on the third), but its default TP cost is `-1` (**not purchasable**):
 
-- **Earn them in the story:** the **Movies Saga** quests grant the Legendary forms skill one level at a time (see [[Sagas|Sagas]]).
-- **Borrow them as a Mutant:** every 30 minutes the server may pick a random player (20% chance, one Mutant at a time by default) to become a **Mutant** — a status lost on death by default. Mutants gain **×1.25 TP** and **×1.5 mastery**, and fill a green **rage meter** by dealing and taking significant hits (mixing melee, strike and ki attacks fills it faster). With a **full** meter, a Mutant can transform into legendary forms they don't own yet, at **66%** of their normal bonus. A full meter inside a legendary form turns into **active rage** for 10 seconds, during which legendary forms you **do** own get **+33%** bonus power. When the rage ends, borrowed forms revert down to your highest owned form (or base). The meter drains when you stay out of combat.
+- **Earn them in the story:** the **Movies Saga** grants the Legendary forms skill one level at a time, each after its Super counterpart: level 1 for *Broly's Second Coming* (opens after Buu Saga #22), level 2 for *Giant Bio-Broly* and level 3 for *Super Hildegarn* (see [[Sagas|Sagas]]).
+- **Borrow them as a Mutant:** every 30 minutes the server may pick a random player (20% chance, one Mutant at a time by default) to become a **Mutant** — a status lost on death by default. Mutants gain **×1.25 TP** and **×1.5 mastery**, and fill a green **rage meter** by dealing and taking significant hits (mixing melee, strike and ki attacks fills it faster). With a **full** meter, a Mutant can transform into legendary forms they don't own yet. A borrowed form is worth your **best unlocked non-legendary form** (with its mastery) **+0.5** to each stat bonus (`rageBorrowedFormBonus`, scaled per stat like the legendary form), but never more than the legendary form itself at full mastery. A full meter inside a legendary form turns into **active rage** for 10 seconds, during which legendary forms you **do** own get **+33%** bonus power. When the rage ends, borrowed forms revert down to your highest owned form (or base). The meter drains when you stay out of combat.
 
 Mutant and rage tuning lives in the `mutant` section of [[General Server|general-server]]; server owners can also give the legendary tiers real TP costs in `character.json`. See [[Races|Races]].
 

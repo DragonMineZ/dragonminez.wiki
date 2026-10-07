@@ -58,7 +58,7 @@ This tab only appears for races with hair or head parts.
 
 ### Tattoo
 
-- **Tattoo** grid. The last card, **Custom**, lets you paint your own tattoo: select it and press **Edit** to open the [tattoo painter](#custom-tattoo).
+- **Tattoo** grid. The last card, **Custom**, lets you paint your own tattoo: select it and press **Edit** to open the [tattoo painter](#custom-tattoo). It isn't offered when the server has custom tattoos turned off.
 
 ### Class & Aura
 
@@ -145,6 +145,9 @@ If you play with your **own Minecraft skin** (body type 0 on a Human or Saiyan),
 ## Custom tattoo
 
 Choosing the **Custom** tattoo on the Tattoo tab and pressing **Edit** opens the same editor in **tattoo mode**: a free brush using the color picker (sliders + hex), painted on the model at a **resolution** of **64**, **128** or **256** pixels. Overlay cubes are hidden while you paint.
+
+- **128** and **256** are a **Patreon** benefit (also available to Staff): for everyone else those buttons are locked ("Reserved for Patreons and Staff"), and the server scales any bigger tattoo down to 64.
+- Server owners can turn custom tattoos off with `pixelTattooPaintingEnabled` in the `gameplay` section of [[General Server|general-server]]. Then the **Custom** card and its **Edit** button are gone, custom tattoos already painted aren't shown, and the server ignores new ones.
 
 Pixel marks and custom tattoos are saved with your character and shown to every player.
 

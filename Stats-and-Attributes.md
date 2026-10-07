@@ -10,7 +10,7 @@ Your character is defined by **6 core attributes** you raise by training. Those 
 | :-- | :-- | :-- |
 | **Strength** | STR | **Melee (physical) damage**; a quarter of it is also added to strike damage. |
 | **Strike Power** | SKP | **Strike damage** — ki-enhanced melee/technique hits. |
-| **Resistance** | RES | **Defense** (damage mitigation), **max Stamina**, **max Poise** and your **Speed**. |
+| **Resistance** | RES | **Defense** (damage mitigation), **max Stamina**, **Stamina regen**, **max Poise** and your **Speed**. |
 | **Vitality** | VIT | **Max Health** (on a growing curve), and your **Health & Stamina regen** rate. |
 | **Ki Power** | PWR | **Ki blast / energy-wave damage.** |
 | **Energy** | ENE | **Max Ki (energy pool)** and your **Ki regen** rate. |
@@ -18,6 +18,17 @@ Your character is defined by **6 core attributes** you raise by training. Those 
 Your three offensive stats stack: total offense = melee (STR) + strike (SKP) + ki (PWR). RES, VIT and ENE build your survivability and resource pools.
 
 Each stat is raised by spending **Training Points** in the stats menu (see [[Training Points & Mastery|Training-Points-and-Mastery]], [[Weights|Weights]] for faster training, and [[Commands|Commands]] — `/dmzstats`, `/dmzpoints`). Stats can also grow on their own from how you fight — see [[Dynamic Growth|Dynamic-Growth]]; points gained that way don't make buying stats with TP more expensive. A server-side cap (`maxValue` in the `gameplay` section of `general-server.json`) limits how far stats can go.
+
+### Attribute Points and Attributes rewards
+
+**Attribute Points (AP)** are free stat points waiting to be placed: the stats menu spends them first, before any TP. You get them from the **Reallocate Stats** wish and `/dmzstats relocate`, and from **Attributes** rewards.
+
+Saga quests, side quests and the dragons' **Power Boost** wish reward **Attributes** ("x40 Attributes") instead of a fixed amount of TP, so they keep their value however expensive your stats get:
+
+- **Half** of them (`attributeRewardPointRatio`, default `0.5`, rounded down) arrive as **Attribute Points**.
+- The other half arrive as the **Training Points those stat points would cost you right now** (worked out after the AP above, so you get the TP for the *next* points). This TP is not multiplied again by your TP boosts and is not shared with your party. If the server turned off buying stats with TP ([[Dynamic Growth|Dynamic-Growth]]), this half gives nothing.
+
+Hovering an Attributes reward in the Quest Tree, the NPC quest sheet or the wish screen shows the split and roughly how much TP it is worth at your current cost. Your difficulty's quest-reward multiplier (Hard ×1.25) and the story-reset penalty apply to the number of Attributes. See [[Sagas|Sagas]] and [[General Server|general-server]].
 
 ## Derived resources
 
@@ -40,7 +51,7 @@ The health each point of VIT gives **grows as you invest more VIT**. Your class 
 
 - **HP regen** = `baseHp5 + VIT × hp5Scaling`, ÷5.
 - **Ki regen** = `baseEp5 + ENE × ep5Scaling`, ÷5 — ×1.5 while actively **charging ki**, plus **+25% per level** of the **Ki Boost** skill while charging.
-- **Stamina regen** = `baseSp5 + VIT × sp5Scaling`, ÷5 — reduced while an action is draining stamina.
+- **Stamina regen** = `baseSp5 + VIT × sp5StmScaling + RES × sp5ResScaling`, ÷5 — reduced while an action is draining stamina. Both VIT and RES count with your form and effect multipliers.
 
 Regen is further modified by armor recovery enchantments, the **Meditation** skill (+5% Ki and Stamina regen per level), potion effects, racial and class passives (e.g. the Warrior, Berserker and Tank passives), and active transformation drain.
 

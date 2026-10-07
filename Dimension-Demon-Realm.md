@@ -63,7 +63,7 @@ The natural Makai blocks of the Third Demon World let sky light through, so the 
   | Medi-Bug (Rhino) | 6 emeralds |
   | Medi-Bug (Worm) | 6 emeralds |
 
-- **Time Patroller** — one per village, on the plaza. He sells maps to the three **Tamagami** lairs: **Tamagami Number One Map** (12 emeralds), **Two** (16) and **Three** (20), 4 uses each. A map stays out of stock until that Tamagami's lair has been found (the search runs while players are in the Demon Realm).
+- **Time Patroller** — one per village, on the plaza. He sells maps to the world boss lairs: **Tamagami Number Three Map** (12 emeralds), **Two** (16), **One** (20) and **Gomah's Horn Cradle Map** (24), 4 uses each. A map stays out of stock until that boss's lair has been found (the search runs while players are in the Demon Realm).
 
 Every resident restocks once per in-game day when you trade with them. Killing a Demon Realm Villager or the Time Patroller **lowers your alignment**.
 
@@ -75,6 +75,10 @@ Every resident restocks once per in-game day when you trade with them. Killing a
 ### The Tamagamis
 
 Each floor is guarded by one **Tamagami**, a [[World Boss|World-Bosses]] sleeping on a stone platform: **Tamagami Number 3** on the Third Demon World, **Number 2** on the Second and **Number 1** on the First. When defeated, a Tamagami drops a **Namek Dragon Ball** (Tamagami 3 drops the 3-star ball, 2 the 2-star, 1 the 1-star) and stays dormant for an hour before it can be fought again. Buy a map from the Time Patroller, or use `/dmzworldboss locate`, to find them.
+
+### Gomah
+
+King **Gomah** himself is the Demon Realm's strongest [[World Boss|World-Bosses]]. He sits on his throne on **Gomah's Horn Cradle**, a floating island caged by giant horns, high in the sky of the First Demon World (around X −1112, Z −1144). His **Demon Eye** makes him stronger and bigger the longer the fight lasts — hit him from behind to knock it loose. Defeating him can drop the **Demon Eye** relic (see [[Items|Items]]).
 
 ## Medi-Bugs
 
@@ -91,6 +95,7 @@ Besides the bug traders, Bulma's repeatable **Medi-Bug Market** sidequest sells 
 
 - **Demon Village** (`demon_village`) — Third Demon World.
 - **Gomah Camp** (`gomah_camp`) — any floor; raid site.
+- **Gomah's Horn Cradle** (`gomah_cradle`) — above the First Demon World; Gomah's lair.
 
 See [[Structures|Structures]] for `/dmzlocate`.
 

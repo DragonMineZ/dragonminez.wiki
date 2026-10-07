@@ -103,7 +103,7 @@ When you use a strike attack you rush to the target in front of you — your loc
 
 ## Evasion Techniques
 
-Evasion techniques need an empty main hand. After using one, **all** your evasion techniques share a short lockout (the technique's duration + 3 s).
+Evasion techniques must be equipped in a technique slot and need an empty main hand, the **Ki Control** skill and at least **5% Power Release**. After using one, **all** your evasion techniques share a short lockout (the technique's duration + 3 s).
 
 | Technique | Taught by | TP cost | Cooldown | Effect |
 | :-- | :-- | --: | --: | :-- |
@@ -122,7 +122,7 @@ These techniques exist in the mod but no master offers them in the default `skil
 | **Kill Driver** | Ki — Disk | 16,000 | 12 s | 25% drop from the **Turles** world boss. |
 | **Meteor Burst** | Strike | 24,000 | 30 s | 15% drop from the **Turles** world boss. A long combo (6 s) that mixes strikes, a slam and ki blasts; it scales with both SKP and PWR. |
 | **Dimensional Warp** | Evasion | 12,000 | 4 s | 20% drop from the **Janemba** world boss. Teleports you behind your locked-on target within 64 blocks (or a few blocks forward without a target). |
-| **Mouth Blast** | Ki — Wave | 4,500 | 12 s | Granted while in Great Ape form (see below). |
+| **Mouth Blast** | Ki — Wave | 4,500 | 12 s | Granted while in Great Ape form (see below). While it fires you can **steer** the beam by turning; the turn is smoothed and limited to 60° per second. |
 | **Oozaru Slam** | Strike | 4,000 | 6 s | Granted while in Great Ape form. |
 | **Rage Scream** | Evasion | — | 4 s | Granted while in Great Ape form. A roar that repeatedly damages and pushes back everything around you for 3 s. |
 
@@ -166,6 +166,12 @@ The **Technique Creator** (opened from the Skills menu) lets you design your own
 - **Sharing.** Techniques can be exported as a code (`DMZK1:…`) and imported by other players.
 
 These pair well with the **Spiritualist** and **Cleric** classes (see [[Player Classes|Player-Classes]]), whose passives boost ki-technique cooldowns and durations. Majins also heal more with healing techniques (see [[Racial Skills|Racial-Skills]]).
+
+## Terrain destruction
+
+Ki attacks tear up the ground they hit: blasts and explosions leave craters, and big beams and balls dig through terrain as they travel. The blocks are removed over a few ticks, with flying debris and dust, so even huge attacks don't freeze the server. **Disk** attacks (Kienzan and the like) slice a clean cut through the blocks they pass, and **Dimensional Slash** carves a crescent into the terrain. Dragon Balls and highly blast-resistant blocks (obsidian, bedrock, unbreakable DMZ blocks…) are never destroyed.
+
+Whether ki attacks may break blocks at all, and which structures are protected, is set by the ki-griefing gamerules (see [[Gamerules|Gamerules]]); crater sizes per attack type are tuned in `techniques.json` (`destructionMultiplier`, `maxDestructionRadius` — see [[Skills|Skills]]).
 
 ## Beam clashes
 

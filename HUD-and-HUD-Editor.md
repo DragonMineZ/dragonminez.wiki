@@ -11,11 +11,19 @@ The style is picked with the **Style** button at the top of the HUD Editor.
 | Style | What it looks like |
 | :-- | :-- |
 | **Xenoverse** *(default)* | One compact block in the top-left corner with your bars and form/release info. |
-| **Modern** | Animated sprite bars with a head portrait of your character. |
+| **Modern** | A head portrait of your character next to Health, Ki and Stamina stacked in one block, drawn in the metallic style of the DMZ menus, with each bar split into four sections. |
 | **Compact** | Three separate small bars — **Health**, **Ki & Release**, **Stamina** — that you place one by one. |
 | **Vanilla** | Minecraft-style blocks beside the hotbar: **Health & Stamina** on the left, **Ki & Release** on the right. They stay glued to the hotbar (and follow the offhand slot) unless you drag them away; snap them back onto the hotbar to glue them again. |
 
-Bars animate smoothly: damage leaves a fading "chip", healing grows the bar, and the numbers pulse when they change.
+Every style shares the same bar animations:
+
+- Damage leaves a fading "chip", healing grows the bar, and the numbers pulse when they change. Big hits shake the Xenoverse, Modern and Compact HUDs.
+- **Health** shifts smoothly from green to yellow to red as it drops, **Ki** uses your ki color and **Stamina** is orange.
+- Every few seconds a light shine sweeps across your bars, cascading from Health to Ki to Stamina.
+- Ki bars (yours, your party's and the [Ki Sense](#ki-sense-panels) panels) ripple with a flowing light that speeds up and brightens while you charge ki.
+- Below **25% health** the Health bar beats like a heart (faster the lower it gets) and its frame flashes red.
+- The whole HUD freezes while the game is paused (including the Escape menu in multiplayer).
+- Numbers and labels use the DMZ font.
 
 > Coming from 2.1.x: if you used the old *alternative HUD*, you start on the **Vanilla** style; otherwise on **Xenoverse**.
 
@@ -56,6 +64,15 @@ Your 8 technique slots are shown as **four rows** (Technique 1–4), shared by *
 
 - Holding a bar's modifier shows that bar's four slots, with the key and technique name.
 - When you let go, the rows fade out — except slots on **cooldown**, which stay half-visible until they're ready, blink, and fade out a moment later.
+
+### Ki Sense panels
+
+While **Ki Sense** is in **Combat** mode (**F4**, see [[Abilities|Abilities]]), every living being you sense gets a small panel floating above its head, built like the Modern HUD:
+
+- **Players** show Health, Ki (with the charging effect when they charge) and Stamina; any other creature shows only its Health bar.
+- The Health number is always shown, even with **Hide HUD Numbers** on; the Ki and Stamina numbers follow your HUD number options.
+- The panel shows the target's **Battle Power** above it, plus the damage and healing you see it take (summed up while **Ki Sense - Accumulative Damage** is on, as single popups otherwise; in % of max health with **Adv. Desc. (Percentage)** on).
+- Panels shrink with distance (down to a readable minimum), fade in and out as targets enter or leave your sense range, and stay hidden in the HUD Editor.
 
 ### Party markers
 

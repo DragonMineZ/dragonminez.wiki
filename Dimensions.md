@@ -10,7 +10,7 @@ DMZ adds five custom dimensions on top of the Overworld. This page is the overvi
 | [[Sacred Planet|Dimension-Sacred-Planet]] | `dragonminez:sacredkaiplanet` | ×1.0 | Home of the Kais — Old Kai, lore world | Space Pod, after Buu Saga quest 23 |
 | [[Hyperbolic Time Chamber|Dimension-Hyperbolic-Time-Chamber]] | `dragonminez:time_chamber` | **×10** | Extreme-gravity training void | Portal at Kami's Lookout, or Space Pod after Bulma's *Temporal Comm-Link* sidequest |
 | [[Otherworld|Dimension-Otherworld]] | `dragonminez:otherworld` | ×1.0 | The afterlife — death & revival, King Kai, Hell, the Otherworld Tournament | Dying (when the Otherworld is enabled), or Space Pod after Bulma's *Otherworld Drive* sidequest |
-| [[Demon Realm|Dimension-Demon-Realm]] | `dragonminez:demon_realm` | ×1.0 | Dragon Ball Daima — three stacked Demon Worlds, demon villages, Gomah's army, the Tamagamis | Space Pod, after Daima Saga quest 3 (*To the Demon Realm*) |
+| [[Demon Realm|Dimension-Demon-Realm]] | `dragonminez:demon_realm` | ×1.0 | Dragon Ball Daima — three stacked Demon Worlds, demon villages, Gomah's army, the Tamagamis and Gomah himself | Space Pod, after Daima Saga quest 3 (*To the Demon Realm*) |
 
 Gravity values are the defaults of `gravityPerWorld` in [[General Server|general-server]] (see [[Gravity System|Gravity-System]]). Dimensions that aren't listed in `gravityPerWorld` (the Sacred Planet and the Demon Realm) use `defaultWorldGravity` (`1.0`).
 
@@ -28,7 +28,7 @@ Gravity values are the defaults of `gravityPerWorld` in [[General Server|general
 | Planet Namek | Frieza's Ship, Grand Elder's House, Namekian villages, Namekian Ruins, Big Gete Star | Metal Cooler Core | Frieza's Invasion |
 | Sacred Planet | Old Kai's Pillar | — | — |
 | Otherworld | King Yemma's check-in area, Snake Way & King Kai's Planet, Otherworld Tournament grounds | Janemba (in Hell) | — |
-| Demon Realm | Demon villages, Gomah camps | Tamagami Number 3, 2 and 1 | Gomah's Army |
+| Demon Realm | Demon villages, Gomah camps, Gomah's Horn Cradle | Tamagami Number 3, 2 and 1, Gomah | Gomah's Army |
 
 See [[Structures|Structures]], [[World Bosses|World-Bosses]], [[Raids|Raids]] and [[Tournaments|Tournaments]].
 

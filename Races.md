@@ -109,7 +109,7 @@ See [[Transformations & Mastery|Transformations-and-Mastery]].
 An ancient race with lilac skin, almost identical to Humans at first sight. Their ki carries a divine trace that slips past scouters and the senses of mortal warriors.
 
 - **Racial skills** (all passive, nothing to activate):
-  - **Divine Ki** — Ki Sense, Scouters and Instant Transmission can't find you unless the seeker has unlocked a **God Form** or is under **Kami's Blessing** (see [[Effects|Effects]]). Lock On still works.
+  - **Divine Ki** — Ki Sense, Scouters and Instant Transmission can't find you unless the seeker is a Glind too, has unlocked a **God Form** or is under **Kami's Blessing** (see [[Effects|Effects]]). Lock On still works.
   - **Celestial Body** — your health, Ki and stamina regeneration are **25%** higher, and your Meditation dodge chance against melee attacks is **50%** higher.
   - **Divine Punishment** — your attacks reduce the healing of players you hit by **20%** for **6 s**. Your Healing Reduction skill and enchantment stack on top at **50%** effectiveness, up to **40%** in total.
   - **Light and Darkness** — you deal **10%** more damage to players of the opposite alignment (**15%** against Frost Demons, **5%** against Majins): with **25** alignment or less you punish players at **60** or more, and with **75** or more you punish players at **40** or less. Against any non-player foe you always deal **7.5%** more damage.

@@ -152,7 +152,7 @@ Block destruction is also subject to the ki-griefing gamerules (see [[Gamerules|
 | `damageMultiplier` | `1.0` | Multiplier on damage (Rage Scream). |
 | `kiCostMultiplier` | `1.0` | Multiplier on the Ki cost. |
 | `minXPCost` / `maxXPCost` / `xpCostMultiplier` | `100` / `-1` / `1.0` | Upgrade XP costs. |
-| `xpGainMultiplier` / `xpGainPerHit` / `xpGainPerKill` | `1.0` / `2` / `0` | XP gains (evasion techniques gain XP each time they're used). |
+| `xpGainMultiplier` / `xpGainPerHit` | `1.0` / `2` | XP gains (evasion techniques gain XP each time they're used). |
 
 ## Reload and validate
 

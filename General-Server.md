@@ -77,7 +77,9 @@ The largest section — progression, TP, story, Otherworld, food, relics, fusion
 | Key | Type | Default | What it does |
 | :-- | :-- | :-- | :-- |
 | `tpGainMultiplier` | Number | `1.0` | Global TP multiplier (the `GLOBAL` boost below). |
-| `increaseTPGainRelativeToTPCost` | Number | `0.5` | Extra TP gain that grows as stat costs rise: `1 + value × (current stat cost / stat cost at the cap)`. `0` disables it. Not applied when manual TP purchases are disabled in [[Dynamic Growth\|Dynamic-Growth]]. |
+| `increaseTPGainRelativeToTPCost` | Number | `0.75` | Extra TP gain that grows as stat costs rise: `1 + value × √(current stat cost / stat cost at progressionReferenceLevel)`, capped at `1 + value`. `0` disables it. Applies to every TP source except training minigames (`TRAINING`). Not applied when manual TP purchases are disabled in [[Dynamic Growth\|Dynamic-Growth]]. |
+| `progressionReferenceLevel` | Integer | `10000` | Player level whose stat cost gives the full `increaseTPGainRelativeToTPCost` bonus (minimum `2`, never above `maxValue`). |
+| `attributeRewardPointRatio` | Number | `0.5` | Share of an **Attributes** reward (quests, Power Boost wishes) given as Attribute Points, rounded down; the rest is given as the TP those stat points cost the player at that moment. Clamped `0`-`1`. See [[Stats and Attributes\|Stats-and-Attributes]]. |
 | `tpHealthRatio` | Number | `0.25` | TP earned from a kill, scaled by the target's max health. |
 | `tpPerHit` | Integer | `2` | Flat TP per successful hit. |
 | `passiveTpGain` | Integer | `1` | Flat TP gained passively over time. |
@@ -148,7 +150,7 @@ Default (generated) value — every source gets every boost except `DIFFICULTY`,
 }
 ```
 
-Boosts stack additively: `1 + Σ(boost − 1)`, plus the `increaseTPGainRelativeToTPCost` bonus, which always applies. Remove a boost from a source's list to stop that multiplier from applying to it (e.g. remove `GRAVITY` from `MINED` if you don't want mining TP boosted by gravity training). A source that is present with an empty list (`"MINED": []`) gets no boosts at all; a source missing from the map uses its default list.
+Boosts stack additively: `1 + Σ(boost − 1)`, plus the `increaseTPGainRelativeToTPCost` bonus, which applies to every source except `TRAINING`. Each TP gain is boosted once. `STORY` covers TP that doesn't come from one of the other sources: `TPS` quest rewards, raid and tournament rewards, TP wishes and similar lump sums. The TP half of an `ATTRIBUTES` reward or wish is computed from the player's stat cost and is never boosted. Remove a boost from a source's list to stop that multiplier from applying to it (e.g. remove `GRAVITY` from `MINED` if you don't want mining TP boosted by gravity training). A source that is present with an empty list (`"MINED": []`) gets no boosts at all; a source missing from the map uses its default list.
 
 ### Story & side quests
 
@@ -236,7 +238,7 @@ Any food item's normal hunger/saturation restoration also restores a proportiona
 | :-- | :-- | :-- | :-- |
 | `mightFruitPower` | Number | `1.2` | Might Fruit effect multiplier. |
 | `majinPower` | Number | `1.3` | Majin power-effect multiplier. |
-| `sacredWaterMultiplier` | Number | `1.2` | Permanent all-stats multiplier from drinking Sacred Water (once per character). Clamped `1.0`-`100.0`. |
+| `sacredWaterMultiplier` | Number | `1.1` | Permanent all-stats multiplier from drinking Sacred Water (once per character). Clamped `1.0`-`100.0`. |
 | `demonEyeMultiplier` | Number | `1.5` | All-stats multiplier while wearing the Demon Eye. Clamped `1.0`-`100.0`. |
 | `demonEyeKiDrainPercent` | Number | `0.02` | Fraction of max ki drained per second while worn. |
 | `demonEyeHealthDrainPercent` | Number | `0.02` | Fraction of max health drained per second once ki runs out (never below 1 health). |
@@ -312,6 +314,7 @@ Normal difficulty always uses `1.0`. These apply to the story difficulty each pl
 | Key | Type | Default | What it does |
 | :-- | :-- | :-- | :-- |
 | `helmetsThatKeepHair` | List of item ids | `["dragonminez:invencible_armor_helmet", "dragonminez:invencible_blue_armor_helmet"]` | Helmets that don't hide the player's hair when worn. |
+| `pixelTattooPaintingEnabled` | Boolean | `true` | Allows custom painted tattoos. `false` hides the custom tattoo option in character customization, stops painted tattoos from being drawn and keeps players from uploading new ones; the shipped tattoos still work. |
 
 ## racialSkills
 
@@ -474,7 +477,7 @@ The `mutant` block controls a periodic server-wide lottery: every interval, a ha
 | `legendaryGroupName` | String | `"legendaryforms"` | The [[Custom Forms\|Custom-Forms]] group the rage meter gives access to. |
 | `tpGainMultiplier` | Number | `1.25` | TP multiplier while Mutant (the `MUTANT` boost). |
 | `masteryGainMultiplier` | Number | `1.50` | Form mastery gain multiplier while Mutant. |
-| `powerBonusReductionNoSkill` | Number | `0.34` | A legendary form the Mutant doesn't own (borrowed through the rage meter) gives its bonus reduced by this fraction (`0.34` = 66% of the bonus). Clamped `0`-`1`. |
+| `rageBorrowedFormBonus` | Number | `0.5` | A legendary form the Mutant doesn't own (borrowed through the rage meter) is worth the player's best unlocked non-legendary form (with its mastery) plus this much on each stat bonus (scaled per stat like the legendary form), capped at the legendary form at full mastery. Minimum `0`. |
 | `powerBonusBoostWithSkill` | Number | `0.33` | An owned legendary form gets its bonus raised by this fraction while rage is active. |
 | `keepMutantOnDeath` | Boolean | `false` | If `false`, dying removes Mutant status. |
 | `rage` | Object | see below | Rage meter tuning. |
@@ -549,7 +552,7 @@ Tuning for the world boss fights (see [[World Bosses|World-Bosses]]). Contributi
 | `minContributionShare` | Number | `0.0` | Minimum share of total points needed to receive rewards. |
 | `rewards` | Map (boss key -> reward list) | see below | Rewards per boss. |
 
-Each reward entry uses the same fields as a quest reward (`type`, `item`/`count`, `amount`, `skill`/`level`, `command`, `formGroup`/`formName`, ...) plus `chance` (`0`-`1`, default `1.0`). Boss keys: `janemba`, `turles`, `metal_cooler_core`, `tamagami_3`, `tamagami_2`, `tamagami_1`. A boss missing from the map uses its built-in rewards; write `"<boss key>": []` to disable drops for one boss.
+Each reward entry uses the same fields as a quest reward (`type`, `item`/`count`, `amount`, `skill`/`level`, `command`, `formGroup`/`formName`, ...) plus `chance` (`0`-`1`, default `1.0`). Boss keys: `janemba`, `turles`, `metal_cooler_core`, `tamagami_3`, `tamagami_2`, `tamagami_1`, `gomah`. A boss missing from the map uses its built-in rewards; write `"<boss key>": []` to disable drops for one boss.
 
 ```json
 "rewards": {

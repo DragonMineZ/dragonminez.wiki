@@ -98,7 +98,7 @@ Each tournament is one file named after its id (`baba.json`, `cell.json`, `other
 | `contenders` | list | Qualifier fighters (at least one). |
 | `rewards` | | `trainingPoints`, `alignment` and `commands` (run by the server for the winner; `%player%` is replaced with their name). |
 
-Each fighter has `entityId` (an entity id, or `#tag` to draw a random member of an entity tag), `displayName`, `health`, `meleeDamage`, `kiDamage`, `aiTier` (`1` Novice … `4` Expert), `perRoundScaling` (stats are multiplied by this value once per round already played) and `halo` (draws a halo on the fighter).
+Each fighter has `entityId` (an entity id, or `#tag` to draw a random member of an entity tag; the fighter is shown with that entity's own name), `health`, `meleeDamage`, `kiDamage`, `aiTier` (`1` Novice … `4` Expert), `perRoundScaling` (stats are multiplied by this value once per round already played) and `halo` (draws a halo on the fighter).
 
 ---
 

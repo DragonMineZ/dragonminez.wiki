@@ -50,7 +50,6 @@ When Dynamic Growth is enabled, each player can switch practice growth on or off
 | Key | Type | Default | Notes |
 | :-- | :-- | :-- | :-- |
 | `enabled` | Boolean | `true` | Master toggle for the whole system. |
-| `debugChat` | Boolean | `false` | Present in the file but currently not read by the mod; changing it has no effect. |
 | `practiceCurveEnabled` | Boolean | `true` | If `false`, every stat point needs a flat 100 practice XP instead of the curve above. |
 | `practiceXpMultiplier` | Number | `2.0` | Global multiplier applied to all practice XP. |
 

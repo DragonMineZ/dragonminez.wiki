@@ -148,7 +148,7 @@ Linger in **Hell** for **8 to 14 minutes** in a row (a random time, rolled again
 
 ## Gomah's Soldiers
 
-King Gomah's soldiers raid the **Demon Villages** of the [[Demon Realm|Dimension-Demon-Realm]]. While you are near a Demon Village, waves of 1–3 soldiers can appear on its outskirts every so often (up to 4 per village). Some are resized (85–135% scale), and their health and damage scale with their size. They fight with melee and small ki blasts.
+King Gomah's soldiers raid the **Demon Villages** of the [[Demon Realm|Dimension-Demon-Realm]]. While you are near a Demon Village, waves of 1–3 soldiers can appear on its outskirts every so often (up to 4 per village). Some are resized (85–135% scale), and their health and damage scale with their size. They fight with melee and small ki blasts. During the [[Gomah world boss|World-Bosses]] fight, Gomah also calls bigger, much stronger soldiers to guard his back.
 
 | | |
 | :-- | :-- |

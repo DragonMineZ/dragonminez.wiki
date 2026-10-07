@@ -38,7 +38,7 @@ Right-clicking a master (or a quest NPC such as Bulma) opens the dialogue at the
 
 | Option | Who has it | What it does |
 | :-- | :-- | :-- |
-| **Quests** | NPCs that give quests | Lists their quests: available, in progress, ready to turn in, and locked ones. Pick a quest to see its description, objectives and rewards, then **Accept** / **Reject** it, or **Turn in** a finished one — the window stays open. |
+| **Quests** | NPCs that give quests | Lists their quests in the order they unlock in the story: available, in progress, ready to turn in and locked ones. Quests you've already **completed** (greyed out, with a check mark) and repeatable quests on cooldown move to the bottom. Pick a quest to see its description, objectives and rewards, then **Accept** / **Reject** it, or **Turn in** a finished one — the window stays open. Once every quest of that NPC is done, the **Quests** option shows a check mark. |
 | **Skills** | Every master in the table above except Mr. Popo | Opens the master's skill shop (see [What each master teaches](#what-each-master-teaches)). |
 | **Train** | Every master in the table above (Mr. Popo only inside the Time Chamber) | **Shadow Clone** spawns a Shadow Dummy copy of you to spar with; masters with a [training minigame](#training-minigames) also list it here. |
 | *Services* | Some masters and NPCs | See [Services](#services). |
@@ -164,7 +164,7 @@ Five masters run a **training minigame** — a skill challenge whose levels get 
 | :-- | :-- | :-- |
 | **Rhythm** | Mr. Popo | A four-lane rhythm highway: press **A S K L** (or the arrow keys) as each note crosses the hit line, and hold long notes. Play **Free Training** or any **music disc** you carry, at **Easy, Normal, Hard or Expert**, each with its own TP multiplier. Misses drain your health. |
 | **Ki Control** | Krillin | Hold **Space / W / ↑ / left click** to push your ki bar up and release to let it fall, keeping the drifting ki orb inside the bar. The bar shrinks and the orb speeds up each level; the run ends when the meter empties. |
-| **Shadow Boxing** | Gohan | Type the combo of keys (letters A–Z and digits 0–9) shown on screen, in order, before the timers run out. Combos grow up to 8 keys; you have 3 lives. |
+| **Shadow Boxing** | Gohan | Type the combo of keys (letters A–Z and digits 0–9) shown on screen, in order, before the timers run out. Letters follow your keyboard layout, so AZERTY and other layouts work. Combos grow up to 8 keys; you have 3 lives. |
 | **Precision** | Trunks | Click each circle the moment its shrinking ring meets it (Perfect / Good); mistimed or ignored circles cost points. |
 | **Gravity** | Vegeta | Pilot a Saiyan pod through a canyon of rock pillars by tapping the thruster (**Space / W / ↑ / left click**); hitting a rock or the ground costs one of 3 lives. |
 

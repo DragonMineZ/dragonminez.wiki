@@ -139,7 +139,7 @@ Every key is optional; a missing key uses the default.
 | :-- | :-- | :-- | :-- |
 | `formStackable` | Boolean | `true` | Both the race form and the stack form must allow stacking. |
 | `stackDrainMultiplier` | Double | `2.0` | While a race form and a stack form are combined, both forms' drains are multiplied by both forms' `stackDrainMultiplier`. |
-| `incompatibleWith` | List of `"group.form"` | `["ultimate.ultimate"]` | Forms that cannot be active at the same time as this one (checked both ways). |
+| `incompatibleWith` | List of `"group.form"` | `["ultimate.ultimate"]` | Forms that cannot be active at the same time as this one (checked both ways). On a race form, listing `ultimate.ultimate` also keeps the Ultimate form from copying it as your best form; DMZ's own forms only list it on each race's top tier. |
 | `formCombo` | String | `""` | Weapon attributes id used for melee combos while in this form, e.g. `dragonminez:giant` for giant forms. A bare name is looked up under `dragonminez:` then `minecraft:`. See [[Weapon Attributes\|Weapon-Attributes]]. |
 
 **Costs & effects**

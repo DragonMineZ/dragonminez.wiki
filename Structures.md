@@ -62,6 +62,7 @@ See **[[Masters|Masters]]** for what each of them teaches.
 | **Namekian Ruins** | `namek_ruins` | Planet Namek | Spread out, away from Ajissa villages | A Namekian settlement razed by Frieza's army, with a Frieza soldier in the plaza. Killing it starts **Frieza's Invasion**. |
 | **Big Gete Star** | `gete_star` | Planet Namek | Ajissa Plains or Sacred Land, at least 1000 blocks from 0, 0 (one per world) | A half-buried mechanical sphere with an unbreakable hull; the **Metal Cooler Core** waits in its inner chamber. |
 | **Demon Village** | `demon_village` | Demon Realm | Third Demon World | Adobe houses, farms and lantern-lit paths around a plaza, home of Demon Realm Villagers and a Time Patroller. |
+| **Gomah's Horn Cradle** | `gomah_cradle` | Demon Realm | Fixed spot high above the First Demon World, around X −1112, Z −1144 (one per world) | A floating island of red ash and demon rock, about 120 blocks across, caged by giant curved horns that rise from beneath it up toward the rock ceiling. **Gomah** sits on a demon-brick throne in the middle. |
 | **Gomah Camp** | `gomah_camp` | Demon Realm | Any of the three Demon Worlds (kept away from demon villages) | A palisade camp with tents, a campfire and a Gomah soldier. Killing it starts **Gomah's Army**. |
 | **Red Ribbon Tower** | `rrtower` | Overworld | Most land biomes | A Red Ribbon outpost where Red Ribbon soldiers and robots spawn. |
 | **Otherworld Tournament grounds** | `otherworld_tournament` (for `/dmzlocate` only) | Otherworld | Fixed: ring centre at 0, 355, −1200 | The arena of **The Otherworld Tournament**, built automatically when the Otherworld is enabled. |
@@ -85,16 +86,16 @@ See [[Gamerules|Gamerules]].
 
 `/dmzlocate <structure>` finds the nearest DMZ structure with that id in the dimension you're in, and prints its coordinates and distance. Click the coordinates to get a ready-made teleport command. It accepts a bare id (`goku_house`) or a full one (`dragonminez:goku_house`), and tab-completes every DMZ structure plus `otherworld_tournament` (only works inside the Otherworld). Requires the `dragonminez:dmzlocate` permission (see [[Permissions|Permissions]]).
 
-For world boss lairs, use `/dmzworldboss locate` (see [[World Bosses|World-Bosses]]).
+If nothing is found nearby, it tells you which dimension and biomes the structure generates in, so you know where to explore. For world boss lairs, use `/dmzworldboss locate` (see [[World Bosses|World-Bosses]]).
 
 ### Locator NPCs
 
 These NPCs sell **treasure maps** (red X marker) that point straight to these structures:
 
-- **Capsule Corp Assistant** (Earth villages) → maps to the Earth structures above, including **Baba's Palace**.
+- **Capsule Corp Assistant** (Earth villages) → maps to the Earth structures above, including **Baba's Palace** and **Buu's House**.
 - **Capsule Corp Namekian** (Planet Namek) → maps to Frieza's Ship and the Grand Elder's House.
 - **Namekian Trader** (Planet Namek) → a map to the **Big Gete Star**.
-- **Time Patroller** (Demon villages) → maps to the three **Tamagami** lairs (see [[Demon Realm|Dimension-Demon-Realm]]).
+- **Time Patroller** (Demon villages) → maps to the three **Tamagami** lairs and **Gomah's Horn Cradle** (see [[Demon Realm|Dimension-Demon-Realm]]).
 
 See [[Bestiary-NPCs|Bestiary-NPCs]] for their trade costs.
 

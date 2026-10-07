@@ -19,10 +19,10 @@ Both formats use the same wish objects underneath — only the outer wrapper dif
 
 ```json
 {
-  "type": "tps",
-  "name": "wish.shenron.tps.name",
-  "description": "wish.shenron.tps.desc",
-  "amount": 5000
+  "type": "attributes",
+  "name": "wish.shenron.attributes.name",
+  "description": "wish.shenron.attributes.desc",
+  "amount": 100
 }
 ```
 
@@ -42,7 +42,9 @@ Source: `Wish.java` (base class), `WishTypeAdapterFactory.java` (type -> class m
 | `item_list_wish` | `items`: list of item objects | `{ "type": "item_list_wish", "name": "wish.shenron.senzu.name", "description": "wish.shenron.senzu.desc", "items": [{ "itemType": "generic_item", "itemId": "dragonminez:senzu_bean", "count": 16 }] }` |
 | `item` | `itemId`, `count` | `{ "type": "item", "name": "...", "description": "...", "itemId": "dragonminez:senzu_bean", "count": 16 }` |
 | `multi_wish` | `items`: list of `{ "a": "<item_id>", "b": <count> }` | `{ "type": "multi_wish", "name": "...", "description": "...", "items": [{ "a": "dragonminez:kikono_shard", "b": 32 }, { "a": "minecraft:iron_ingot", "b": 64 }] }` |
-| `tps` | `amount` | `{ "type": "tps", "name": "...", "description": "...", "amount": 5000 }` |
+| `attributes` | `amount` | Grants `amount` Attributes, split into Attribute Points and the TP those points would cost the player right now (see [[Stats & Attributes\|Stats-and-Attributes#attribute-points-and-attributes-rewards]]). The default **Power Boost** wishes use it. `{ "type": "attributes", "name": "...", "description": "...", "amount": 100 }` |
+| `attributepoints` | `amount` | Grants `amount` Attribute Points only. `{ "type": "attributepoints", "name": "...", "description": "...", "amount": 50 }` |
+| `tps` | `amount` | Grants a fixed amount of Training Points. `{ "type": "tps", "name": "...", "description": "...", "amount": 5000 }` |
 | `skill` | `skill`, `level` | Raises a skill to at least `level`, e.g. `{ "type": "skill", "name": "...", "description": "...", "skill": "kaioken", "level": 2 }`. Ignored if the player is already at that level. |
 | `command` | `commands`: string array, `%player%` is replaced with the player's name | `{ "type": "command", "name": "...", "description": "...", "commands": ["effect give %player% minecraft:regeneration 60 1"] }` |
 | `revive` | `maxTargets` (default `1`) | Truly revives up to `maxTargets` dead players, chosen in the wish screen. See [[Dimension Otherworld\|Dimension-Otherworld]]. |
@@ -83,10 +85,10 @@ Drop a file named after the dragon's id in `<world save>/dragonminez/wishes/`, e
     "items": [ { "itemType": "generic_item", "itemId": "dragonminez:senzu_bean", "count": 16 } ]
   },
   {
-    "type": "tps",
-    "name": "wish.shenron.tps.name",
-    "description": "wish.shenron.tps.desc",
-    "amount": 5000
+    "type": "attributes",
+    "name": "wish.shenron.attributes.name",
+    "description": "wish.shenron.attributes.desc",
+    "amount": 100
   },
   {
     "type": "revive",
@@ -151,7 +153,10 @@ Packs are loaded alphabetically and merge over the built-in definitions by id �
 | `wish_count` | How many wishes are granted per summon. |
 | `asset_definition` | Optional id of an `assets/dragon.json` entry (`id`, `renderer_type`, `model`, `texture`, `animation`). |
 
-`definitions/ballset.json` keys: `id`, `dimensions`, `copies` (default `5`), `spawn_range`, `summon_radius` (how close the seven balls must be to the one you right-click), `blocks` (star number → block registry name), `asset_definition`, `display_name`.
+`definitions/ballset.json` keys: `id`, `dimensions`, `copies` (default `5`), `spawn_range`, `summon_radius` (how close the other balls must be to the one you right-click), `blocks` (star number → block registry name), `asset_definition`, `display_name`, `natural_spawn` (optional, default `true`).
+
+- A set is complete when **every star listed in `blocks`** is placed within `summon_radius`, so a set doesn't have to have seven balls.
+- With `"natural_spawn": false` the set's balls are never scattered around the world (not at world start, not after a wish, not by `/dmzdragonballs`): they only exist if you hand them out yourself, for example as quest or world boss rewards.
 
 `definitions/radar.json` keys: `id`, `item_registry_name`, `dimensions`, `ball_set`, `tooltip_key`, `ranges`, `recipe_definition`, `chip_item`, `cpu_item`, `chip_model_item`, `cpu_model_item`, `asset_definition`, `display_name`. A radar with `chip_item` and `cpu_item` and no `recipe_definition` gets a crafting recipe from those two items.
 

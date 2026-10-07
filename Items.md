@@ -35,7 +35,7 @@ Both go in the **Head Tech** curio slot.
 | Item | Function |
 | :-- | :-- |
 | **Senzu Bean** | Fully restores **health, ki and stamina** — the classic emergency heal. Master Korin gives **5** of them every **15 minutes**. |
-| **Senzu Bean (Health / Ki / Stamina)** | The colored beans each fully restore **only** their resource. They're grown from Senzu seeds (see [Farming](#farming)). A Health + Ki + Stamina bean + Namek Moss craft a regular Senzu Bean. |
+| **Senzu Bean (Health / Ki / Stamina)** | The colored beans each fully restore **only** their resource. They're grown from Senzu seeds (see [Farming](#farming)). A Health + Ki + Stamina bean + Namek Moss craft **3** regular Senzu Beans. |
 | **Heart Medicine** | Restores health, ki and stamina like a Senzu Bean. |
 | **Medi-Bug (Ant)** | Restores **85%** of your health, ki and stamina. |
 | **Medi-Bug (Rhino)** | Hardens your body: take **30% less damage** for **45 seconds**. |
@@ -43,7 +43,7 @@ Both go in the **Head Tech** curio slot.
 | **Pair of Medi-Bugs (Beetle)** | Right-click to split it into two beetles with the same ID; two players who eat them within 30 seconds of each other **fuse** (see [[Fusions|Fusions]]). |
 | **Fruit of the Tree of Might** | A powerful temporary power boost (applies the `mightfruit` effect — see [[Effects|Effects]]). |
 | **Ki Battery** | Restores **50%** of your max ki (3-second cooldown). Crafted from Redstone, Lapis Lazuli and a Gete Ingot (`R L R` / `L G L` / `R L R`). |
-| **Senzu Bag** | Carries up to **64 Senzu Beans** of any color (regular, Health, Ki and Stamina, mixed) in a single slot, like a bundle. In your inventory, right-click beans onto the bag (or the bag onto beans) to put them in, and right-click the bag onto an empty slot to take a stack back out. Right-click with it in your hand to empty it onto the ground. The tooltip lists what's inside. Crafted from 3 Leather and any seeds, such as Wheat Seeds or Senzu seeds (`L S L` / ` L `). |
+| **Senzu Bag** | Carries up to **64 Senzu Beans** of any color (regular, Health, Ki and Stamina, mixed) in a single slot, like a bundle. In your inventory, right-click beans onto the bag (or the bag onto beans) to put them in, and right-click the bag onto an empty slot to take a stack back out. The bag is a **pile**: the beans you put in last come out first (beans of the same color added one after another share one entry). **Right-click** with it in your hand to move the most recently added stack into your inventory — whatever doesn't fit stays in the bag, nothing is dropped. **Shift + right-click** eats one bean straight from the bag (the most recently added one you can eat right now), with the usual effect and the shared Senzu cooldown. The tooltip lists what's inside. Crafted from 3 Leather and any seeds, such as Wheat Seeds or Senzu seeds (`L S L` / ` L `). |
 
 All Senzu Beans **share one cooldown** (12 seconds by default, `senzuCooldownTicks` in [[General Server|general-server]]), so you can't chain one of each color; the Ant Medi-Bug uses the same cooldown length. The Medi-Bugs are sold by some **villagers of the Demon Realm** (Ant 8, Beetle pair 16, Rhino 6, Worm 6 emeralds, restocking daily) and are the reward of Bulma's repeatable **Medi-Bug Market** sidequest.
 
@@ -93,8 +93,8 @@ You must have a created character to use any capsule.
 
 | Item | Function |
 | :-- | :-- |
-| **Sacred Water** | Reward of Master Korin's quest **The Sacred Water** (Classic saga, quest 19): climb to Kami's Lookout and hand Korin a Water Bucket. Drink it to **permanently multiply all your stats by ×1.2** (`sacredWaterMultiplier`). Works **once per character**; the bonus survives death and is only cleared by a character reset. |
-| **Demon Eye** | Worn in the **Head Tech** curio slot. While worn, **all your stats are multiplied by ×1.5** (`demonEyeMultiplier`), but every second it drains **2%** of your max ki, then **2%** of your health once your ki is empty (never lethal), and it lowers your alignment by 1 every 10 seconds. The longer you wear it, the bigger you grow — up to ×1.5 size over 5 minutes (`demonEyeMaxGrowth`, `demonEyeGrowthSeconds`), with your hitbox and reach growing too — and you snap back to your normal size the moment it comes off. **3** hits from behind within 10 seconds knock it off your forehead. |
+| **Sacred Water** | Reward of Master Korin's quest **The Sacred Water** (Classic saga, quest 19): climb to Kami's Lookout and hand Korin a Water Bucket. Drink it to **permanently multiply all your stats by ×1.1** (`sacredWaterMultiplier`). Works **once per character**; the bonus survives death and is only cleared by a character reset. |
+| **Demon Eye** | Dropped by the **Gomah** world boss (2%). Worn in the **Head Tech** curio slot. While worn, **all your stats are multiplied by ×1.5** (`demonEyeMultiplier`), but every second it drains **2%** of your max ki, then **2%** of your health once your ki is empty (never lethal), and it lowers your alignment by 1 every 10 seconds. The longer you wear it, the bigger you grow — up to ×1.5 size over 5 minutes (`demonEyeMaxGrowth`, `demonEyeGrowthSeconds`), with your hitbox and reach growing too — and you snap back to your normal size the moment it comes off. **3** hits from behind within 10 seconds knock it off your forehead. |
 
 All relic values are configurable in the `gameplay` block of [[General Server|general-server]].
 
@@ -118,6 +118,6 @@ All relic values are configurable in the `gameplay` block of [[General Server|ge
 
 ---
 
-Treasure maps to DMZ structures are sold by villagers and NPCs — see [[Structures|Structures]] and [[Bestiary: NPCs|Bestiary-NPCs]].
+Treasure maps to DMZ structures and world boss lairs are sold by villagers and NPCs — see [[Structures|Structures]] and [[Bestiary: NPCs|Bestiary-NPCs]].
 
 Related: [[Dragons & Wishes|Dragons-and-Wishes]] · [[Armors|Armors]] · [[Special Weapons|Special-Weapons]] · [[Weights|Weights]] · [[Gravity System|Gravity-System]] · [[Fusions|Fusions]]

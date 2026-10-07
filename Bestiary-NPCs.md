@@ -19,14 +19,15 @@ The "CC-Villager". A custom villager profession (`capsule_corp_assistant`) whose
 | 2 | Piccolo's House | 1 Water Bucket |
 | 2 | Yamcha's House | 1 Bone |
 | 3 | Kami's Lookout | 1 Spruce Sapling |
-| 3 | Fortuneteller Baba's Palace | 6 Glass Bottles |
+| 3 | Fortuneteller Baba's Palace (always offered) | 6 Glass Bottles |
 | 3 | Cell Arena | 1 Tier-1 Radar Chip |
 | 4 | Gero's Lab | 16 Iron Ingot |
 | 4 | Trunks' Ship | 1 Iron Sword |
 | 5 | Vegeta's Pod | 1 Red Scouter |
 | 5 | Babidi's Ship | 4 Ender Pearl |
+| 5 | Majin Buu's House (always offered) | 1 Cake |
 
-Each map trade can be used up to 8 times.
+Every map also costs an empty Map. The **Baba's Palace** map is offered by every assistant of tier 3 or higher and the **Buu's House** map by every tier-5 assistant; they're added the next time you open its trades, so assistants that levelled up before get them too. Each map trade can be used up to 8 times.
 
 ## Capsule Corp Namekian (Namek)
 
@@ -64,15 +65,16 @@ Trades restock once per in-game day. The other villagers don't trade. See [[Fusi
 
 ## Time Patroller (Demon Realm)
 
-One **Time Patroller** (`time_patroller`) stands in the central plaza of every Demon Village. **Function:** sells the maps to the three Tamagami lairs, one per Demon World floor (see [[World Bosses|World-Bosses]]):
+One **Time Patroller** (`time_patroller`) stands in the central plaza of every Demon Village. **Function:** sells the maps to the Demon Realm [[world boss|World-Bosses]] lairs — the three Tamagamis, one per Demon World floor, and Gomah:
 
 | Map | Cost | Uses |
 | :-- | :-- | :-- |
-| Tamagami Number One Map | 12 Emeralds | 4 |
+| Tamagami Number Three Map | 12 Emeralds | 4 |
 | Tamagami Number Two Map | 16 Emeralds | 4 |
-| Tamagami Number Three Map | 20 Emeralds | 4 |
+| Tamagami Number One Map | 20 Emeralds | 4 |
+| Gomah's Horn Cradle Map | 24 Emeralds | 4 |
 
-A map stays out of stock until its Tamagami's lair has been located.
+A map stays out of stock until its boss's lair has been located (the lairs are picked while players are in the Demon Realm).
 
 ## Quest NPCs
 

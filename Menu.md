@@ -49,8 +49,12 @@ Your personal DMZ settings, grouped in collapsible categories with a **search bo
 | Category | Options |
 | :-- | :-- |
 | **Interface** | **HUD Layout** (opens the [[HUD editor|HUD-and-HUD-Editor]], where you also pick the HUD style) · Always Visible HUD Values · Hide HUD Numbers · Party Markers · Ki Sense - Accumulative Damage · Advanced Description · Adv. Desc. (Percentage) · Hexagon Stats Display · Menu Panel Scale · Utility Menu Scale · Tutorials · Show Tutorials Again |
-| **Gameplay** | Camera Movement while Flying · Flight Turn Sensitivity · Over Shoulder Camera (opens its own settings) |
+| **Gameplay** | Camera Movement while Flying · Flight Turn Sensitivity · Over Shoulder Camera (opens its own settings) · Reserve First Hotbar Slot · Stat Growth toggles (only when the server has [[Dynamic Growth|Dynamic-Growth]] on) |
 | **Visuals** | My Aura - 3D Style · My Aura - 3D Type · Enemy Auras - 3D Style · Transformation Outlines · Enable Impact Frames · Use Animated First Person Model · Solar Flare - Invert Palette |
+| **Audio** | Ki Sound Volume (%) |
+
+- **Reserve First Hotbar Slot:** items you pick up (or receive from rewards, `/give`, etc.) never land in your first hotbar slot, so that slot stays empty unless you put something there yourself. The server keeps the setting, also after you die.
+- **Ki Sound Volume (%):** volume of the ki sounds (charging, ki blasts, beams and their explosions), from 0 to 100%.
 
 These are saved in `general-user.json` (the HUD layout in its own `hud_layout.json`) — see [[General User|General-User]].
 
@@ -65,13 +69,15 @@ A radial wheel for the heat of battle. **Hold X** to open it, hover a slice and 
 | **Super Forms** | Your Super/Legendary/Android form groups. |
 | **Extra Forms** | Every other form group of your race (god forms, etc.). |
 | **Stack Skills** | Stack forms like Kaioken. |
-| **Movement** | Toggle **Fly**, **Jump** and **Sprint** skills. |
+| **Movement** | Toggle **Fly**, **Jump** and **Sprint** skills. Hovering **Fly** opens its flight options: **Search Fly / Combat Fly**, **Flight Speed** and **Mode Lock**. |
 | **Descend** | Power down one step: drops your stack form first, then your form; in base form it sets your Power Release to 0%. Only shown when there's something to drop. |
-| **Actions** | **Racial Skill** (Zenkai, Assimilation, Absorption, Vital Drain…; for Saiyans also hide/show the tail), Namekian **Regeneration**, **Fusion**, **Limit Release**, **Ki Weapons**, **Ki Actions** (Aura, Friendly Fist, Ki Protection, Ki Infusion) and **Flight Speed**. |
+| **Actions** | **Racial Skill** (Zenkai, Assimilation, Absorption, Vital Drain…; for Saiyans also hide/show the tail), Namekian **Regeneration**, **Fusion**, **Limit Release**, **Ki Weapons**, and **Ki Actions** (Aura, Friendly Fist, Ki Protection, Ki Infusion). |
 
 - **Forms:** click a form to **select** it as your next transformation (then charge it with **G**); **double-click** to transform instantly.
-- **Limit Release:** pick a maximum Power Release (5% steps, up to your max). Charging stops at that limit. Click it again while a limit is active to remove it.
-- **Flight Speed:** cap your flight speed between 25% and 100% (5% steps). Click it again to go back to 100%.
+- **Limit Release:** pick a maximum Power Release (5% steps, up to your max). Charging stops at that limit. Click it again while a limit is active to remove it. You can also hover it and use the **mouse wheel** to raise or lower the limit by 5%.
+- **Search Fly / Combat Fly:** switch your [[flight mode|Abilities]] (same as **Alt + F**).
+- **Flight Speed:** cap your flight speed between 5% and 100% (5% steps); the cap also slows rising and descending. Click it again to go back to 100%, or hover it and use the **mouse wheel**.
+- **Mode Lock:** remembers the flight mode you chose. When taking or dealing damage forces you from Search Fly into Combat Fly, you're switched back to your chosen mode as soon as the Combat Fly lock ends (see `combatFly*` in [[Combat|Combat]]).
 - When a category has more than 5 entries, the last slot becomes **More**: it opens a list where you can **drag entries to reorder them**. Your order is saved in `config/dragonminez/radial_layout.json`.
 - Addons can add their own slices to the two free slots of the wheel.
 
@@ -79,7 +85,7 @@ A radial wheel for the heat of battle. **Hold X** to open it, hover a slice and 
 
 ## NPC dialogue
 
-**Right-click** a master or a quest NPC to talk to them. The dialogue opens as a band across the bottom of the screen — the NPC on the left, their line in the middle, your options on the right — and gathers everything that NPC offers in one menu: **Quests** (accept, turn in, see why a quest is still locked), **Skills**, **Train** (Shadow Clone and the master's minigame), the NPC's **services** (healing, Senzu Beans, weights, revive…) and **Tournament** for the tournament hosts.
+**Right-click** a master or a quest NPC to talk to them. The dialogue opens as a band across the bottom of the screen — the NPC on the left, their line in the middle, your options on the right — and gathers everything that NPC offers in one menu: **Quests** (in story order: accept, turn in, see why a quest is still locked, look back at the ones you completed), **Skills**, **Train** (Shadow Clone and the master's minigame), the NPC's **services** (healing, Senzu Beans, weights, revive…) and **Tournament** for the tournament hosts.
 
 - Options you can't use yet stay visible but locked — hover them to see why. Cooldowns show a live timer.
 - Click an option, or use **↑/↓** + **Enter**, or the number keys **1–9**. **Space/Enter** or a click on the text shows the whole line at once.

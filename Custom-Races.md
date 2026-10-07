@@ -30,7 +30,6 @@ Reference: `src/main/java/com/dragonminez/common/config/ConfigManager.java` (`lo
 ```json
 {
   "configVersion": "2.2.0",
-  "raceName": "saibaman",
   "hasGender": false,
   "useVanillaSkin": false,
   "customModel": "saibaman",
@@ -65,7 +64,6 @@ Reference: `src/main/java/com/dragonminez/common/config/ConfigManager.java` (`lo
 
 | Field | Type | Notes |
 | :-- | :-- | :-- |
-| `raceName` | String | Should match the folder key. |
 | `hasGender` | Boolean | `true` gives the race a male/female choice. Custom models and textures then use `_male` / `_female` suffixes (see [[Custom Models and Assets\|Custom-Models-and-Assets]]). |
 | `useVanillaSkin` | Boolean | When `true`, body type `0` renders the player's own Minecraft skin; the race's own body textures start at body type `1`. |
 | `customModel` | String | Model key. Empty means the race looks like a Human. A built-in key (e.g. `namekian`, `majin`, `frostdemon`) reuses that model and its textures; any other key loads your own model. The built-in keys are listed on [[Custom Models and Assets\|Custom-Models-and-Assets]]. |
@@ -102,7 +100,7 @@ Dr. Gero's android upgrade is offered to any race whose `formSkillsCosts` has at
 
 ## 2) Configure the classes (`stats.json`)
 
-`stats.json` holds a `classes` object with one block per class. DMZ generates the seven default classes: `warrior`, `spiritualist`, `martialartist`, `berserker`, `paladin`, `tank` and `cleric` (see [[Player Classes|Player-Classes]]). You can add your own class by duplicating a block under a new key.
+`stats.json` holds a `classes` object with one block per class. DMZ generates the eight default classes: `warrior`, `spiritualist`, `martialartist`, `berserker`, `paladin`, `tank`, `cleric` and `unversed` (see [[Player Classes|Player-Classes]]). You can add your own class by duplicating a block under a new key; it shows up in character creation for that race. A player whose class isn't in the race's file uses the `warrior` values.
 
 Inside each class block:
 
@@ -112,7 +110,7 @@ Inside each class block:
 | `statScaling` | `STR_scaling`, `SKP_scaling`, `STM_scaling`, `DEF_scaling`, `VIT_scaling`, `PWR_scaling`, `ENE_scaling`. Optional `VIT_scaling_max` and `DEF_scaling_max`: the scaling grows from the normal value towards this maximum as the stat rises (up to the curve knee set in `general-server.json`); leave them out for flat scaling. |
 | `baseHp5`, `hp5VitScaling` | Health regenerated every 5 seconds, plus a share of VIT. |
 | `baseEp5`, `ep5EneScaling` | Ki regenerated every 5 seconds, plus a share of ENE. |
-| `baseSp5`, `sp5StmScaling` | Stamina regenerated every 5 seconds, plus a share of stamina. |
+| `baseSp5`, `sp5StmScaling`, `sp5ResScaling` | Stamina regenerated every 5 seconds, plus a share of VIT (`sp5StmScaling`, despite its name) and a share of RES (`sp5ResScaling`, `0` when missing). |
 | `tpCostMultiplier`, `tpGainMultiplier` | Class-wide multipliers on TP costs and TP gains. |
 | `passive` | `enabled` plus a `values` map with the class passive's tuning (the keys depend on the class). |
 

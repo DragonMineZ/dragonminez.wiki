@@ -22,9 +22,9 @@ Default amounts are from the `gameplay` section of [[General Server|general-serv
 | **Traveling** | **1** TP per 20 blocks moved (`tpPer20BlocksTraveled`). |
 | **Mining** | **1** TP per block broken (`tpPerBlockMined`), plus 25% of that per point of XP the block drops. |
 | **Crafting** | **1** TP per item crafted (`tpPerItemCrafted`), multiplied by the item's rarity or tool/armor tier. |
-| **Story & side quests** | Quests reward TP — see [[Sagas|Sagas]] and [[Custom Quests, Sagas & Sidequests|Custom-Quests-Sagas-and-Sidequests]]. |
+| **Story & side quests** | Quests reward **Attributes**: half as Attribute Points, half as the TP those stat points cost you right now (see [[Stats & Attributes|Stats-and-Attributes]]). Quest lists: [[Sagas|Sagas]] and [[Custom Quests, Sagas & Sidequests|Custom-Quests-Sagas-and-Sidequests]]. |
 | **World bosses, raids & tournaments** | Big lump sums for taking part — see [[Raids|Raids]]. |
-| **Wishes** | Shenron grants **5,000** TP, Porunga **15,000** — see [[Dragons & Wishes|Dragons-and-Wishes]]. |
+| **Wishes** | Shenron's **Power Boost** grants **x100 Attributes**, Porunga's **x75** (same split as quest Attributes) — see [[Dragons & Wishes|Dragons-and-Wishes]]. |
 | **Party sharing** | Party members receive **50%** of the TP you earn (`partyTpShareRatio`, see [[Commands|Commands]] — `/dmzparty`). Sharing needs you to know **Instant Transmission**: members must be in the same dimension and within its range (200 blocks per skill level). |
 | **Fusion** | While fused, the partner receives half of the TP the leader earns — see [[Fusions|Fusions]]. |
 
@@ -32,7 +32,7 @@ Combat TP (kills and hits) is also scaled by the [[Dynamic Growth|Dynamic-Growth
 
 ### TP boosts
 
-The amount from every source is scaled by your active boosts. Boosts **add up** (each adds its bonus on top of ×1.0):
+The amount from every source is scaled by your active boosts, once. Boosts **add up** (each adds its bonus on top of ×1.0). The TP half of an **Attributes** reward is already worked out from your stat cost, so it is not boosted again:
 
 | Boost | Default |
 | :-- | :-- |
@@ -45,8 +45,8 @@ The amount from every source is scaled by your active boosts. Boosts **add up** 
 | **Global** | `tpGainMultiplier` (×1.0). |
 | **Effects** | **TP Multiplier** effect (+25% per level), **Hero of the World** (+25% for 10 minutes after winning a raid) and **Kami's Blessing** (×1.2 for 5 minutes, given by Dende to Good-aligned players, 30-minute cooldown) — see [[Effects|Effects]]. |
 | **Mutant** | ×1.25 while you hold the Mutant effect. |
-| **Quest difficulty** | Story/quest TP only: ×1.25 on Easy and on Hard. |
-| **Progression** | Up to **+50%** as your stats get more expensive (`increaseTPGainRelativeToTPCost`), so late-game TP keeps pace with stat costs. |
+| **Quest difficulty** | Quest TP rewards and other lump sums (raids, tournaments, TP wishes) only: ×1.25 on Easy and on Hard. |
+| **Progression** | Up to **+75%** as your stats get more expensive (`increaseTPGainRelativeToTPCost`), reaching the full bonus at the stat cost of level **10,000** (`progressionReferenceLevel`), so late-game TP keeps pace with stat costs. Not applied to training minigames, which already scale with your stat cost. |
 
 Which boosts apply to which source is configurable per source in `tpGainBoosts` (sources `story`, `passive`, `travel`, `mined`, `crafted`, `kill`, `hit`, `training`; boosts `class`, `racialskill`, `htc`, `otherworld`, `gravity`, `weights`, `global`, `potion`, `mutant`, `difficulty`).
 
@@ -81,7 +81,7 @@ No single source is "the" answer — the fastest grind **stacks** a high-yield a
    - **[[Hyperbolic Time Chamber|Dimension-Hyperbolic-Time-Chamber]]** — ×1.75 TP inside.
    - **[[Weights|Weights]]** — training while wearing weights improves gains.
 4. **Keep your boosts running the whole time.** Everything above is multiplied by your **class**, your **racial skill** (Frost Demon ×1.25), a **TP Multiplier** effect and **Kami's Blessing** — so get blessed by Dende and pop a TP buff before a minigame or a gravity session, not after.
-5. **Quests, raids and wishes for lump sums.** Story/side [[quests|Custom-Quests-Sagas-and-Sidequests]], [[Raids|Raids]], world bosses and a **Dragon wish** hand out big one-off TP — cheap progress that doesn't depend on the grind.
+5. **Quests, raids and wishes for lump sums.** Story/side [[quests|Custom-Quests-Sagas-and-Sidequests]] and the **Power Boost** wish hand out Attributes (stat points plus TP that grows with your stat cost), and [[Raids|Raids]] and world bosses hand out big one-off TP — cheap progress that doesn't depend on the grind.
 
 > Fastest realistic loop: wear **weights**, train inside the **Gravity Device** or **Time Chamber** with a **TP Multiplier** buff active, and break it up by running the **master minigames** and sparring a **Shadow Dummy** — which banks mastery alongside the TP.
 
@@ -93,9 +93,9 @@ No single source is "the" answer — the fastest grind **stacks** a high-yield a
 
 | Source | Default gain |
 | :-- | :-- |
-| **Dealing hits while transformed** | +0.04% per hit, up to **×4** for heavy hits. |
-| **Taking hits while transformed** | +0.04% per hit, up to **×4** for heavy hits. |
-| **Just staying transformed** | +0.006% every 5 seconds (passive). |
+| **Dealing hits while transformed** | +0.025% per hit, up to **×4** for heavy hits. |
+| **Taking hits while transformed** | +0.025% per hit, up to **×4** for heavy hits. |
+| **Just staying transformed** | +0.004% every 5 seconds (passive). |
 | **Mastery Capsule** | +5% to your active form (see [[Items|Items]]). |
 | **Quest rewards** | Custom quests can grant a form at a set mastery (see [[Custom Quests, Sagas & Sidequests|Custom-Quests-Sagas-and-Sidequests]]). |
 
@@ -105,7 +105,7 @@ So the fastest way to master a form is to **fight in it** — trade heavy blows 
 
 ### Best way to farm mastery
 
-Passive gain (+0.006% every 5s) is tiny — you'd wait hours just standing around. Combat is **~7× per hit** (and up to 4× more for heavy hits), and both *dealing* and *taking* hits count, so the goal is to be in a transformation and exchanging as many hits as possible:
+Passive gain (+0.004% every 5s) is tiny — you'd wait hours just standing around. Combat is **~6× per hit** (and up to 4× more for heavy hits), and both *dealing* and *taking* hits count, so the goal is to be in a transformation and exchanging as many hits as possible:
 
 1. **Transform first, then fight — at high release.** Mastery only ticks up while that specific form is active, and hit mastery needs **50%+ Power Release**.
 2. **Pick a punching bag that hits back.** Because taking hits also grants mastery, the ideal target is something that survives a while and keeps swinging at you — a tanky mob you don't one-shot, a Shadow Dummy, or a sparring partner. Trading blows fills the bar from both directions at once.
