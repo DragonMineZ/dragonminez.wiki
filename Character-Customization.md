@@ -63,7 +63,7 @@ This tab only appears for races with hair or head parts.
 ### Class & Aura
 
 - **Class** — browse the classes with the arrows. The panel shows the class's **base stats**, **scalings** and **regeneration**, and the right side explains its **passive**. See [[Player Classes|Player-Classes]].
-- **Aura** — choose how your aura looks: **2D Aura**, **3D: Smooth** or **3D: Sparking**. This is a personal visual preference (saved in your `general-user.json`); other players see your aura in the style you picked. Some forms override the 3D style — for example, Legendary forms always use the Sparking style.
+- **Aura** — choose how your aura looks: **2D Aura**, **3D: Smooth** or **3D: Sparking** (Glinds also get **3D: God**, a constantly shifting flame). This is a personal visual preference (saved in your `general-user.json`); other players see your aura in the style you picked. Some forms override the 3D style — for example, Legendary forms always use the Sparking style.
 - **Aura color**.
 
 ### Transformation preview
@@ -88,6 +88,7 @@ Your character has **5 hairstyle slots**: **Base, SSJ, SSJ2, SSJ3** and **SSJ4**
 - **Preset** — start from any of the 28 presets (or Bald).
 - **Hair color** — the global color of all your hair.
 - **Copy from** another slot, or **Clear style**.
+- **Auto-generate** — with no strand selected, the Inspector can build your **SSJ, SSJ2, SSJ3** and **SSJ4** styles from your **Base** style, all at once or one slot at a time (**Generate from Base**). It's a single undo step and switches to the generated slot. Long straight hair keeps its roots and only curls the tips up, and SSJ3 uses a Super Saiyan 3 mane that keeps your hanging bangs. Needs a Base style.
 - The panel shows how many strands and segments the style uses against the server limit.
 
 ### Editing strands

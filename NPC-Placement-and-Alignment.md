@@ -78,9 +78,46 @@ The default file actively spawns these NPCs:
 
 ### Quest NPCs vs. master NPCs
 
-Quest NPCs (Bulma, Krillin, Yamcha, Tien, Piccolo, Gohan, Vegeta, Trunks, Chi-Chi, Videl, Shin, the Namek Elder) appear in the default file too, but with `"enabled": false` — they're no longer spawned at runtime through this system. They're baked directly into structure NBT so they live at fixed, hand-placed spots instead of piling up at world spawn. Their entries here are reference/documentation only.
+Quest NPCs (Bulma, Krillin, Yamcha, Tien, Piccolo, Gohan, Vegeta, Trunks, Chi-Chi, Videl, Shin, the Namek Elder) appear in the default file too, but with `"enabled": false` — they're no longer spawned at runtime through this system. They're baked directly into structure NBT so they live at fixed, hand-placed spots instead of piling up at world spawn. Their entries here are reference/documentation only. NPCs added to a structure after its NBT was made come from [structure NPC files](#structure-npcs-structure_npcs) instead (Chi-Chi in Goku's House is one).
 
 The Otherworld NPCs (`master_kaiosama`, `master_enma`, `master_baba`, `master_toribot`, `master_grandkai`, `master_otherworld_announcer`, `npc_hell_ogre`) always force `override: true` internally regardless of the file's value, since they need to reliably exist in a generated dimension.
+
+## Structure NPCs (`structure_npcs`)
+
+Places NPCs **inside** a DMZ structure without editing its `.nbt`. Unlike the files above these are **datapack** files: `data/<namespace>/structure_npcs/*.json`, one per structure, loaded with the datapacks (and by `/reload`).
+
+```json
+{
+  "structure": "dragonminez:goku_house",
+  "npcs": [
+    {
+      "id": "npc_chi_chi",
+      "entity": "dragonminez:quest_npc",
+      "npc_id": "chi_chi",
+      "model": "saga_videl",
+      "texture": "saga_chichi",
+      "pos": [67.5, 5.0, 50.5],
+      "yaw": 90.0
+    }
+  ]
+}
+```
+
+| Field | Required | Meaning |
+| :-- | :-- | :-- |
+| `structure` | yes | Structure id the NPCs belong to. |
+| `id` | yes | Unique id of this NPC inside the structure. It is also the tracking key, so don't rename it once worlds use it. |
+| `entity` | yes | Entity type to spawn (for example `dragonminez:quest_npc` or a master's entity id). |
+| `npc_id` | no | Quest NPC id, for `dragonminez:quest_npc`. |
+| `model`, `texture` | no | Model and texture names for quest NPCs. |
+| `template` | no | Which template of the structure the position is relative to, for structures made of several pieces. |
+| `pos` | yes | Position **relative to the structure's template**, so it stays right whatever rotation the structure spawned with. |
+| `yaw` | no | Facing, also relative to the template (default `0`). |
+| `alignment`, `relation` | no | Initial alignment and relation, as in `placements.json`. |
+
+Each NPC spawns **once** per generated structure when its chunk loads, including structures that were generated before the file existed, and the spawn is remembered: an NPC that dies doesn't come back.
+
+To get the coordinates, stand where the NPC should be and run **`/dmzstructure here`**: it prints the structure, its template and your template-local position and yaw, with a **Copy NPC JSON** button that copies a ready-made entry. **`/dmzstructure npcs`** lists the NPCs of the structure you're in and whether each one has spawned yet. Both need the `dragonminez:dmzstructure` permission (see [[Permissions|Permissions]]).
 
 ## NPC Alignment Rules (`alignment_rules.json`)
 

@@ -72,7 +72,7 @@ Reference: `src/main/java/com/dragonminez/common/config/ConfigManager.java` (`lo
 | `racialSkill` | String | Which racial skill the race uses: `human`, `saiyan`, `namekian`, `frostdemon`, `bioandroid`, `majin` or `glind`. A custom race uses the same tuning as the race it borrows from (`general-server.json` → `racialSkills.<skill>`). See [[Skills & Abilities\|Abilities]]. |
 | `hasSaiyanTail` | Boolean | Gives the race a Saiyan tail. |
 | `auraType` | String | 2D aura sprite set: `kakarot` or `god`. |
-| `auraType3D` | String | 3D aura style of the base form: `smooth`, `sparking` or `userPreference` (follows each player's own setting). |
+| `auraType3D` | String | 3D aura style of the base form: `smooth`, `sparking`, `god` or `userPreference` (follows each player's own setting). |
 | `aura3DStyle` | Object | Fine-tuning of the base 3D aura shape. The keys are listed on [[Custom Forms\|Custom-Forms]]. |
 | `defaultModelScaling` | `[x, y, z]` | Base model size. |
 | `defaultBodyType` | Integer | Body type selected by default in character creation. |

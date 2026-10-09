@@ -49,12 +49,12 @@ Super-form TP ladder: **21,000 · 42,000 · 65,000 · 104,000**
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Super forms** | Buffed | 0.08 |
-| | Full Power | 0.16 |
-| | Overdrive | 0.34 |
-| | Solaris | 0.22 |
+| **Super forms** | Buffed | 0.109 |
+| | Full Power | 0.25 |
+| | Overdrive | 0.618 |
+| | Solaris | 0.479 |
 | **Android forms** | Android Base → Super Android → Fused Android | — *(Fused Android: ×2.5 stamina drain)* |
-| **Legendary forms** | Shiyoken · Shin Shiyoken · Chou Shiyoken | 0.22 · 0.28 · 0.34 |
+| **Legendary forms** | Shiyoken · Shin Shiyoken · Chou Shiyoken | 0.426 · 0.613 · 0.805 |
 
 Android-form TP ladder: **42,000 · 104,000** (Super Android, Fused Android).
 
@@ -65,10 +65,10 @@ Super-form TP ladder: **13,000 · 21,000 · 31,000 · 42,000 · 52,000 · 65,000
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Oozaru** | Oozaru · Golden Oozaru · SSJ 4 [GT] | 0.05 · 0.24 · 0.24 |
-| **SS Grades** | Super Saiyan · SSJ Grade 2 · SSJ Grade 3 | 0.08 · 0.12 · 0.48 |
-| **Super Saiyan** | SSJ Mastered · SSJ 2 · SSJ 3 · SSJ 4 [D] | 0.03 · 0.16 · 0.34 · 0.24 |
-| **Mutant** (legendary) | Ikari · SSJ Hybrid · SSJ Full Power | 0.10 · 0.16 · 0.26 |
+| **Oozaru** | Oozaru · Golden Oozaru · SSJ 4 [GT] | 0.056 · 0.352 · 0.523 |
+| **SS Grades** | Super Saiyan · SSJ Grade 2 · SSJ Grade 3 | 0.101 · 0.163 · 0.831 |
+| **Super Saiyan** | SSJ Mastered · SSJ 2 · SSJ 3 · SSJ 4 [D] | 0.041 · 0.25 · 0.618 · 0.523 |
+| **Mutant** (legendary) | Ikari · SSJ Hybrid · SSJ Full Power | 0.194 · 0.351 · 0.615 |
 | **False Form** | False Super Saiyan | — *(see below)* |
 
 The Oozaru forms need your **tail**.
@@ -89,8 +89,8 @@ Super-form TP ladder: **23,000 · 47,000 · 78,000 · 117,000**
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Super forms** | Giant · Full Power · Super Namekian | 0.09 · 0.18 · 0.27 |
-| **Legendary forms** | Evil Namek · Evil Giant Namek · Buffed Namek | 0.18 · 0.25 · 0.24 |
+| **Super forms** | Giant · Full Power · Super Namekian | 0.132 · 0.319 · 0.588 |
+| **Legendary forms** | Evil Namek · Evil Giant Namek · Buffed Namek | 0.349 · 0.548 · 0.568 |
 
 ## Frost Demon
 Evolution TP ladder: **18,000 · 31,000 · 52,000 · 83,000 · 117,000**
@@ -98,8 +98,8 @@ Evolution TP ladder: **18,000 · 31,000 · 52,000 · 83,000 · 117,000**
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
 | **Evolution forms** | Second Form · Third Form · Final Form | — · — · — |
-| | Full Power | 0.22 |
-| | Fifth Form | 0.28 |
+| | Full Power | 0.409 |
+| | Fifth Form | 0.62 |
 | **Artificial** (legendary) | Mecha · Metal · Metal-Core | — · −0.05 · −0.10 *(Metal forms restore energy)* |
 
 **Evolution floor:** once a Frost Demon reaches its **Final Form** (or higher), the Descend key and running out of energy only drop it back to **Final Form**, not to base. To go lower, use **Descend** from the radial menu. Frost Demons can also feed their forms from their **Power Reserve** racial skill (see [[Races|Races]]).
@@ -110,8 +110,8 @@ Pure-form TP ladder: **23,000 · 47,000 · 78,000 · 114,000**
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
 | **Pure forms** | Kid Majin · Evil Majin · Super Majin | — · — · — |
-| | Ultra Majin | 0.22 |
-| **Demon** (legendary) | Innocence Demon · Giant Innocence Demon · Super Demon | — · 0.25 · — |
+| | Ultra Majin | 0.479 |
+| **Demon** (legendary) | Innocence Demon · Giant Innocence Demon · Super Demon | — · 0.548 · — |
 
 ## Bio-Android
 Bio-Evolution TP ladder: **26,000 · 57,000 · 88,000 · 125,000**
@@ -119,9 +119,9 @@ Bio-Evolution TP ladder: **26,000 · 57,000 · 88,000 · 125,000**
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
 | **Bio-Evolution** | Semi-Perfect · Perfect | — · — |
-| | Super Perfect | 0.16 |
-| | Ultra Perfect | 0.28 |
-| **Bio-Corruption** (legendary) | Xeno · Xeno Full Power · Xeno Max | 0.06 · 0.16 · 0.22 |
+| | Super Perfect | 0.293 |
+| | Ultra Perfect | 0.62 |
+| **Bio-Corruption** (legendary) | Xeno · Xeno Full Power · Xeno Max | 0.118 · 0.354 · 0.525 |
 
 A Bio-Android's racial skill changes with its Bio-Evolution form — see [[Races|Races]].
 
@@ -130,9 +130,9 @@ Super-form TP ladder: **18,000 · 31,000 · 52,000 · 83,000 · 117,000**
 
 | Group | Forms (in order) | Ki drain |
 | :-- | :-- | :-- |
-| **Super forms** | Buffed · Out of Control · Super · Absorption · True Form | 0.08 · 0.16 · 0.22 · 0.24 · 0.28 |
-| **Legendary forms** | Transcended · Dark King | 0.22 · 0.28 |
-| | Time Power: Dark King · Time Power: Realm of Light | 0.34 · 0.34 |
+| **Super forms** | Buffed · Out of Control · Super · Absorption · True Form | 0.106 · 0.24 · 0.371 · 0.446 · 0.62 |
+| **Legendary forms** | Transcended · Dark King | 0.426 · 0.613 |
+| | Time Power: Dark King · Time Power: Realm of Light | 0.805 · 0.805 |
 
 Both **Time Power** forms unlock at the third Legendary level and each needs **25% mastery on Dark King**: you can use either one, or both. They share **50%** of the mastery they gain with each other.
 
@@ -144,8 +144,8 @@ The "Ki drain" numbers in the tables above are **base** values. What you actuall
 
 - **Which resource** — most forms drain **Ki (energy)**; a few drain **stamina** or **health** instead (e.g. Kaioken drains health). A **negative** value *restores* the resource (Metal Frost-Demon forms).
 - **Power Release** — the drain scales directly with your current **power release** (the % you charge with **C**). Fighting at 100% release costs the most; powering down lowers upkeep.
-- **Your offensive power** — the stronger your base STR/SKP/PWR (your stats, class scalings and power release, **not** the form's own multipliers) relative to your max Ki, the more the form costs to hold (a square-root scaling). A stronger form doesn't cost more just for being stronger: its own drain value sets the price. A percentage of your **max Ki** is also added on top, so bigger pools pay bigger upkeep.
-- **Mastery** — this is the discount. As a form's mastery climbs, its cost multiplier drops toward **×0.75** at 100% mastery (see [Mastery](#mastery)). A well-mastered form is much cheaper to sustain.
+- **Your offensive power** — once your base STR/SKP/PWR (your stats, class scalings and power release, **not** the form's own multipliers) passes **5× your max Ki**, the form costs proportionally more to hold (forms that drain stamina or health compare against 1.5× that pool instead). A stronger form doesn't cost more just for being stronger: its own drain value sets the price. A percentage of your **max Ki** is also added on top, so bigger pools pay bigger upkeep.
+- **Mastery** — this is the discount. As a form's mastery climbs, its cost multiplier drops toward **×0.75** at 100% mastery (see [Mastery](#mastery)), and it discounts the whole upkeep, including the percentage of your max Ki (or stamina/health). With a stack form on top, each form's own mastery discounts its share of the drain. A well-mastered form is much cheaper to sustain.
 - **Stacking** — layering a stack form (Kaioken, etc.) multiplies the drain of **both** the base form and the stack (each form's `stackDrainMultiplier`, ×2.0 by default), which is why stacked transformations burn resources fast.
 - **Server baseline** — a global `baselineFormDrain` (combat config) and equipped-[[Weights|Weights]] load further scale everything.
 
@@ -165,7 +165,7 @@ Stack forms layer **on top of** your normal transformation for an extra multipli
 
 | Stack form | Tiers | Drain |
 | :-- | :-- | :-- |
-| **Kaioken** (taught by King Kai) | x2 · x3 · x4 · x10 · x20 | **Health** drain: 0.03 · 0.06 · 0.095 · 0.11 · 0.15 |
+| **Kaioken** (taught by King Kai) | x2 · x3 · x4 · x10 · x20 | **Health** drain: 0.033 · 0.072 · 0.128 · 0.165 · 0.248 |
 | **Ultimate** | 1 tier | none |
 
 TP per Kaioken tier: 1,000 · 1,500 · 2,500 · 4,000 · 7,500. Each Kaioken tier shares **25%** of the mastery it gains with the next tier.

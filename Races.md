@@ -114,6 +114,7 @@ An ancient race with lilac skin, almost identical to Humans at first sight. Thei
   - **Divine Punishment** — your attacks reduce the healing of players you hit by **20%** for **6 s**. Your Healing Reduction skill and enchantment stack on top at **50%** effectiveness, up to **40%** in total.
   - **Light and Darkness** — you deal **10%** more damage to players of the opposite alignment (**15%** against Frost Demons, **5%** against Majins): with **25** alignment or less you punish players at **60** or more, and with **75** or more you punish players at **40** or less. Against any non-player foe you always deal **7.5%** more damage.
 - **Model:** the Human body and face parts with Glind colors (no Minecraft-skin option), plus **ears** (`ears1`) as a head part.
+- **Aura:** Glinds can pick the exclusive **God** 3D aura style (see [[Character Customization|Character-Customization]]).
 - **Hair:** yes (selectable hairstyles and the [[hair editor|Character-Customization]]); the ears can be worn together with a hairstyle.
 - **Gender:** yes (male and female models, including the Transcended form).
 - **Default body type:** 1 (2 body types per gender; the second male body type has slim arms).

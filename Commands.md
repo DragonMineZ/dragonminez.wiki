@@ -65,6 +65,7 @@ DMZ's in-game commands. Most require operator/permission level — see [[Permiss
 | Command | Syntax | Example |
 | :-- | :-- | :-- |
 | **`/dmzlocate`** | `<structureId>` (DMZ structures; accepts `namespace:path` or bare path) — also accepts `otherworld_tournament` (the Otherworld tournament ring; only works while you're in the [[Otherworld|Dimension-Otherworld]]) | `/dmzlocate goku_house` |
+| **`/dmzstructure`** | `here` — prints the structure you're standing in, its template and your position and yaw relative to it, with a **Copy NPC JSON** button · `npcs` — lists that structure's NPCs, where they are (click for a teleport command) and whether they have spawned yet. Needs `dragonminez:dmzstructure` or OP level 2. See [[NPC Placement & Alignment|NPC-Placement-and-Alignment]]. | `/dmzstructure here` |
 | **`/dmzconfig`** | `<configFile> <keyOrSubtype> <rest>` — fully positional, no sub-literals; `<rest>` is a greedy string so nested keys/values are typed as-is. Needs `dragonminez:admin` or OP level 2. | `/dmzconfig general-server gameplay.tpPerHit 5` |
 | **`/dmzreload`** | `[all\|config\|story\|wishes]` (no args = `all`) — `story` also reloads NPC dialogue | `/dmzreload config` |
 | **`/dmzrestoreupdate`** | `[confirm]` — deletes the world's `wishes`, `sagas` and `quests` folders and regenerates them from the defaults. No args prints a warning with a clickable confirm button that expires after 15 seconds. Needs `dragonminez:admin` or OP level 2. | `/dmzrestoreupdate confirm` |

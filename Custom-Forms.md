@@ -84,7 +84,7 @@ One file per group, e.g. `config/dragonminez/forms/kaioken.json` (shortened):
 | `forcedHairCode` | String | `""` | A hair code (from the hair editor) forced while in this form. |
 | `extraFormLayer`, `extraFormColor` | String / Hex | `""` | Extra texture drawn over the body, tinted with `extraFormColor` (white if empty). Use a full `namespace:path` or a path inside the `dragonminez` namespace, e.g. `textures/entity/races/my_overlay.png`. |
 | `auraType` | String | `kakarot` | 2D aura sprite set: `kakarot` or `god`. |
-| `auraType3D` | String | `userPreference` | 3D aura style: `smooth`, `sparking` or `userPreference` (each player's own setting). |
+| `auraType3D` | String | `userPreference` | 3D aura style: `smooth`, `sparking`, `god` or `userPreference` (each player's own setting). A form that names `god` shows it for any race; as a player preference it's Glind-only. |
 | `auraColor` | Hex string | `""` | Aura color. Empty = keep the player's aura color. |
 | `auraLayer` | Integer | `0` | Aura layer slot. Forms on different layers show separate auras at the same time (the Kaioken forms use layer `1`). |
 | `aura3DStyle` | Object | see below | Shape of the 3D aura. |

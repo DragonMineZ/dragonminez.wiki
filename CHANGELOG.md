@@ -20,6 +20,9 @@ Everything that changed from **v2.1.3** to **v2.2**.
 * Huge structures (Tree of Might, Big Gete Star) are added to existing worlds gradually and never overwrite chunks players have lived in for over an hour
 * Tournament arenas are protected from building, explosions and mob griefing, and Baba's Palace from ki griefing
 * Piccolo's House now spawns in plains, and Gero's Lab in rocky biomes or mountains
+* Story structures (the houses of Goku, Roshi, Buu, Piccolo and Yamcha, Baba's Palace, Kami's Lookout, the Cell Arena, Vegeta's Pod, Trunks' and Frieza's ships, the Grand Elder's House, Old Kai's Pillar and the Time Chamber) now fit the terrain they spawn on: no more square cuts into hills or walls of filler blocks, Frieza's Ship stands on its legs and the Time Chamber no longer sits a block too high
+* Structures pick better spots: DMZ checks the biome, water and slope over the whole footprint before placing them, and /dmzlocate now points at the structure itself
+* Chi-Chi now lives in Goku's House, also in houses that were already generated
 * Added Buu's House, home of Majin Buu, in plains biomes, and Gomah's Horn Cradle, a floating island caged by giant horns above the First Demon World
 * Reworked wild enemy spawning: Bandits, the Red Ribbon Army, Sabertooth Tigers, Frieza's Soldiers and Mini Buus have their own mob cap, separate from vanilla monsters, and spawn on the surface under open sky, day or night, away from light; no more spawns in caves, while the Red Ribbon Tower keeps its indoor garrison
 * Smaller wild enemy groups: Red Ribbon soldiers 1–3, robots alone, Sabertooth Tigers and Bandits 1–2
@@ -77,7 +80,7 @@ Everything that changed from **v2.1.3** to **v2.2**.
 * Race selection now shows every racial skill
 * Added False Super Saiyan: a hidden rage form for Saiyans that triggers at low health and lasts while its rage meter holds
 * Forms can now require a saga quest to be bought, following the story (level requisites are also available, off by default); sagas no longer require a level
-* Rebalanced transformations: every race form is about 15% stronger, each race's top tier (SSJ 4, Super Namekian, Fifth Form, Ultra Majin, Ultra Perfect, Solaris, True Form) gets an extra +1.0, and form upkeep now scales with your base offense instead of the form's multipliers
+* Rebalanced transformations: every race form is about 15% stronger, each race's top tier (SSJ 4, Super Namekian, Fifth Form, Ultra Majin, Ultra Perfect, Solaris, True Form) gets an extra +1.0, and form upkeep was reworked: higher base drains for every form and Kaioken tier, mastery now discounts the whole upkeep, and your base offense (not the form's multipliers) only raises it once it passes 5× your max Ki
 * Rebalanced mastery: 0.025% per hit and 0.004% passive every 5 seconds; Ultimate charges with the mastery of the form it copies and never copies a top-tier form
 * Frost Demons no longer drop below Final Form when descending or running out of energy
 * Smoother form transitions: while charging a transformation your character gradually takes on the new form's colors, size (hitbox included) and body model, and smoothly morphs back when powering down
@@ -98,6 +101,8 @@ Everything that changed from **v2.1.3** to **v2.2**.
 * Improved Dynamic Growth: practising a stat also gives 50% of the XP to its linked stat (STR/SKP, RES/VIT, PWR/ENE), and stat points earned through practice no longer raise the TP cost of buying stats
 * Reworked the Hair Editor: a strand-based, Blockbench-style editor with inspector, outliner, per-segment edits, mirroring, physics preview, undo/redo and a new Super Saiyan 4 hair slot
 * New Hair Editor features: presets, global hair color, better import/export, hide or drag the body, and segment edits that carry over to the next segments; old hair codes still import, and the Hair Salon website has its own button
+* Added Auto-generate to the Hair Editor: it builds your Super Saiyan, SSJ 2, SSJ 3 and SSJ 4 hair from your Base style (all of them or one slot at a time)
+* Updated the hair presets: ten of them were redrawn (a new Raditz style among them), and several come with their own Super Saiyan 4 hair
 * Added per-pixel painting for eyes, eyebrows, hair and custom tattoos (64 resolution, or 128 and 256 as a Patreon benefit)
 * Reworked character customization: tabbed preview grids for body, hair, eyes, face and tattoos, a transformation preview, a class stats and passives panel, and interactive tutorials
 * Every race can now use the Human/Saiyan eyes, noses and mouths
@@ -126,6 +131,7 @@ Everything that changed from **v2.1.3** to **v2.2**.
 * 0% Power Release hides you from Ki Sense
 * Reworked the Power Pole: its own 3-hit combo with a 360° spin, faster swings, and the pole extends with each swing
 * Reworked enemy AI: enemies decide in real time, read your guard, dodge and sidestep ki, flank and focus as a group, punish you while you charge or transform, and use ki barriers; four AI tiers (Novice, Smart, Elite, Expert) and per-character Zanzoken levels
+* Hitting a giant enemy (Hirudegarn, Slug, Janemba…) counts once per swing, no matter how many of its body parts you touch
 * Dinosaurs, Sabertooth Tigers, the Red Ribbon Army, Bandits, Flying Dinosaurs and Namekian Warriors use the new combat AI and alert their pack; animals flee when badly hurt
 * New status effects: Adrenaline, Self-Destruct cooldown, Kami's Blessing, Medi-Bug Shell, Emperor's Wrath, Hero of the World, and the plant buffs
 
@@ -159,6 +165,7 @@ Everything that changed from **v2.1.3** to **v2.2**.
 * Added the Mastery Capsule: +5 mastery to your active transformation
 * Added the Medi-Bugs: Ant (restores 85% of health, ki and stamina), Rhino (30% less damage for 45 s), Worm (more form mastery for 5 minutes) and the Beetle pair (fusion)
 * Added Turtle Scale, Majilite, and Giant Fish and Giant Turtle meat
+* Added a brewing recipe for Heart Medicine: a Senzu Bean on any Potion of Regeneration
 * Added the Demon Eye (Gomah drop) and the Sacred Water (×1.1 to all stats, reward of Korin's quest The Sacred Water)
 * Added the Senzu Bag: carries up to 64 Senzu Beans of any color in one slot; Shift + right-click eats a bean straight from it
 * Added the Pattern Station: a new crafting table for armor patterns, with JEI support
@@ -167,7 +174,7 @@ Everything that changed from **v2.1.3** to **v2.2**.
 
 ## ✨ Visuals & Animations
 
-* Added 3D auras (Smooth and Sparking) with a flying trail, selectable in character creation
+* Added 3D auras (Smooth, Sparking and, for the Glind race only, God) with a flying trail, selectable in character creation
 * Reworked 2D auras: they now face the camera, scale with your Power Release and leave a trail while flying
 * Added an "aura border" flame effect for supervillains and players
 * Reworked outlines: now smoother and with a blooming effect, and NPCs can have outlines too
@@ -237,6 +244,9 @@ Everything that changed from **v2.1.3** to **v2.2**.
 * New quest reward types ATTRIBUTES and ATTRIBUTE_POINTS, and wish types attributes and attributepoints
 * /dmzworldboss tp, reset and ready default to the nearest lair, and reset also restores the Tree of Might, Big Gete Star and Horn Cradle
 * Gamerule: allowBuildingInArenaStructures
+* New /dmzstructure here|npcs command (permission dragonminez:dmzstructure) to read structure-local coordinates and check structure NPCs
+* New datapack folder data/<namespace>/structure_npcs/ to place NPCs inside DMZ structures without editing their .nbt files
+* general-server.json: structureMinDistanceFromSpawn and structureMinDistanceBetween now default to 500 (were 0 and 250)
 
 ## 🧩 Add-on API & Compatibility
 

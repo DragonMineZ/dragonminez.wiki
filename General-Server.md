@@ -47,9 +47,9 @@ Top-level sections:
 | `otherworldActive` | Boolean | `true` | Keeps Otherworld gameplay systems active. If `false`, the Otherworld isn't used and vanilla respawn applies instead. |
 | `dbSpawnRange` | Integer | `1000` | Spawn radius of the built-in Earth and Namek Dragon Balls around world spawn. Clamped to `100`-`6000`. |
 | `dragonBallSets` | Integer | `1` | How many copies of each built-in Earth and Namek Dragon Ball are scattered (`1`-`10`; `0` counts as `1`). |
-| `structureMinDistanceFromSpawn` | Integer | `0` | Minimum distance DMZ structures spawn from world origin (always at least 16 blocks below the maximum). |
+| `structureMinDistanceFromSpawn` | Integer | `500` | Minimum distance DMZ structures spawn from world origin (always at least 16 blocks below the maximum). |
 | `structureMaxDistanceFromSpawn` | Integer | `10000` | Maximum distance DMZ structures spawn from world origin (enforced minimum of `3000`). |
-| `structureMinDistanceBetween` | Integer | `250` | Minimum distance kept between individual DMZ structures. |
+| `structureMinDistanceBetween` | Integer | `500` | Minimum distance kept between individual DMZ structures. |
 | `structureSpacing` | Integer | `6000` | Spacing in blocks (minimum `256`) for structure sets that use the `dragonminez:wide_random_spread` placement type. None of DMZ's built-in structures use it; it is there for datapacks. |
 | `structureSeparation` | Integer | `2000` | Minimum separation in blocks for the same placement type (always below the spacing). |
 

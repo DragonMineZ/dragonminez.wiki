@@ -36,7 +36,7 @@ Both go in the **Head Tech** curio slot.
 | :-- | :-- |
 | **Senzu Bean** | Fully restores **health, ki and stamina** — the classic emergency heal. Master Korin gives **5** of them every **15 minutes**. |
 | **Senzu Bean (Health / Ki / Stamina)** | The colored beans each fully restore **only** their resource. They're grown from Senzu seeds (see [Farming](#farming)). A Health + Ki + Stamina bean + Namek Moss craft **3** regular Senzu Beans. |
-| **Heart Medicine** | Restores health, ki and stamina like a Senzu Bean. |
+| **Heart Medicine** | Restores health, ki and stamina like a Senzu Bean. Brewed by adding a **Senzu Bean** to any **Potion of Regeneration**. |
 | **Medi-Bug (Ant)** | Restores **85%** of your health, ki and stamina. |
 | **Medi-Bug (Rhino)** | Hardens your body: take **30% less damage** for **45 seconds**. |
 | **Medi-Bug (Worm)** | Boosts your **form mastery gain** for **5 minutes**. |

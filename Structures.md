@@ -37,6 +37,10 @@ Some masters only deal with you if your [[Stats & Attributes|alignment]] fits th
 
 Each structure is placed **uniquely** per world (one instance, biome-gated), so they don't spawn on top of each other. The `generateCustomStructures` toggle enables/disables them (see [[General Server|general-server]]).
 
+Before placing one, DMZ checks the biome, water and slope over the structure's **whole footprint** and keeps the best spot it finds. The surface buildings are then **fitted to the terrain**: the best rotation is chosen, the building is set on the ground around it, and the land under and around its footprint is filled or trimmed, so houses don't cut square holes into hills or stand on walls of filler blocks. Gero's Lab and Babidi's Ship, which reach underground, keep their own placement.
+
+Some structures have NPCs living in them besides their master, such as **Chi-Chi** in Goku's House. Each one spawns once per structure, also in structures generated before it was added, and doesn't come back if it dies. Server owners can add their own with a datapack: see [Structure NPCs](NPC-Placement-and-Alignment#structure-npcs-structure_npcs).
+
 **Baba's Palace** and the **Cell Arena** are tournament arenas: see [[Tournaments|Tournaments]].
 
 ### Masters not tied to a structure
@@ -84,7 +88,7 @@ See [[Gamerules|Gamerules]].
 
 ### `/dmzlocate`
 
-`/dmzlocate <structure>` finds the nearest DMZ structure with that id in the dimension you're in, and prints its coordinates and distance. Click the coordinates to get a ready-made teleport command. It accepts a bare id (`goku_house`) or a full one (`dragonminez:goku_house`), and tab-completes every DMZ structure plus `otherworld_tournament` (only works inside the Otherworld). Requires the `dragonminez:dmzlocate` permission (see [[Permissions|Permissions]]).
+`/dmzlocate <structure>` finds the nearest DMZ structure with that id in the dimension you're in, and prints the coordinates of the structure itself (its centre, at floor level) and its distance. Click the coordinates to get a ready-made teleport command. It accepts a bare id (`goku_house`) or a full one (`dragonminez:goku_house`), and tab-completes every DMZ structure plus `otherworld_tournament` (only works inside the Otherworld). Requires the `dragonminez:dmzlocate` permission (see [[Permissions|Permissions]]).
 
 If nothing is found nearby, it tells you which dimension and biomes the structure generates in, so you know where to explore. For world boss lairs, use `/dmzworldboss locate` (see [[World Bosses|World-Bosses]]).
 

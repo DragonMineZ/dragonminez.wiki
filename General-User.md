@@ -92,7 +92,7 @@ When the server has [[Dynamic Growth|Dynamic-Growth]] enabled, the Gameplay cate
 | Key | Type | Default | In-game option | Description |
 | :-- | :-- | :-- | :-- | :-- |
 | `aura3DPersonal` | Boolean | `false` | My Aura - 3D Style | Draws your aura with the 3D shader aura instead of the 2D sprite aura. Your choice is shared with the server, so other players also see your aura in the style you picked. |
-| `aura3DStyle` | String | `"smooth"` | My Aura - 3D Type | 3D aura type for your aura: `smooth` or `sparking`. Any other value falls back to `smooth`. |
+| `aura3DStyle` | String | `"smooth"` | My Aura - 3D Type | 3D aura type for your aura: `smooth`, `sparking` or `god`. `god` only works for the Glind race (other races show `smooth`, and the setting comes back if you play a Glind again). Any other value falls back to `smooth`. |
 | `aura3DEntities` | Boolean | `false` | Enemy Auras - 3D Style | Draws the auras of NPCs and enemies with the 3D shader aura. (Other players use the style they picked themselves.) |
 | `transformationOutlines` | Boolean | `true` | Transformation Outlines | Shows the outline effect while transforming. |
 | `impactFramesEnabled` | Boolean | `false` | Enable Impact Frames | Enables the impact-frame screen flashes some hits and ki attacks trigger. |

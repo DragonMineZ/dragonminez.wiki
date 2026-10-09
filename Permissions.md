@@ -150,6 +150,7 @@ Nodes default to `false` (OP/admin-only) unless marked **default: true** below.
 | Node | Grants | Command |
 | :-- | :-- | :-- |
 | `dragonminez:dmzlocate` | Locate special structures. | `LocateCommand` |
+| `dragonminez:dmzstructure` | Read structure-local coordinates and structure NPCs (`/dmzstructure`). | `StructureCommand` |
 | `dragonminez:dmzdragonballs.status` | View where every Dragon Ball set is tracked (`/dmzdragonballs status`). | `DragonBallsCommand` |
 | `dragonminez:dmzdragonballs.regenerate` | Refill a Dragon Ball set up to its configured copies (`/dmzdragonballs regenerate`). | `DragonBallsCommand` |
 | `dragonminez:dmzrevive.self` / `.others` | Revive a player. | `ReviveCommand` |
